@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Sierra ingletadora DeWalt DW705 · Taller de Madera</title>
+<meta name="description" content="Cómo se usa la sierra ingletadora compuesta DeWalt DW705 del Taller de Madera del CedeTec: partes, cortes a inglete y bisel, seguridad y limpieza.">
+<meta name="theme-color" content="#E4E1D6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121A24" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E4E1D6; --card:#F2F0E9; --ink:#16283F; --ink-2:#455670;
+  --rule:#C6C0B0; --muted:#6F7787; --live:#B03A22;
+  --lcd:#C6DDD6; --lcd-deep:#9FBDB4; --lcd-ink:#10231D;
+  --display:"Barlow Condensed",Impact,"Arial Narrow",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121A24; --card:#1B242F; --ink:#E6E9EC; --ink-2:#AFB7C0;
+        --rule:#2E3944; --muted:#8A939E; --live:#E8785A;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);
+  font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;overflow-wrap:break-word}
+body.lock{overflow:hidden}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px calc(56px + env(safe-area-inset-bottom))}
+a{color:var(--ink)}
+
+.hero{padding:22px 0 16px}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:700;text-transform:uppercase;
+   font-size:clamp(46px,13vw,92px);line-height:.85;margin:4px 0 8px}
+.tagline{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.05em;
+   font-size:clamp(17px,4.6vw,23px);line-height:1.15;margin:0 0 16px;color:var(--ink-2)}
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);
+   border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.strip div{background:var(--bg);padding:9px 10px 10px}
+.strip dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+.strip dd{margin:0;font-family:var(--mono);font-size:14px;font-weight:600}
+
+.jump{position:sticky;top:0;z-index:30;margin:0 -16px;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rule)}
+.jump ul{display:flex;overflow-x:auto;list-style:none;margin:0;padding:0 10px;scrollbar-width:none}
+.jump ul::-webkit-scrollbar{display:none}
+.jump a{display:block;white-space:nowrap;padding:13px 11px;text-decoration:none;
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.jump a:active{color:var(--ink)}
+
+section{margin-top:34px;scroll-margin-top:56px}
+.sec-head{display:flex;align-items:baseline;gap:10px;border-bottom:1.5px solid var(--ink);padding-bottom:6px;margin-bottom:14px}
+.sec-num{font-family:var(--mono);font-size:11px;color:var(--live);letter-spacing:.08em}
+h2{font-family:var(--display);font-weight:700;text-transform:uppercase;
+   font-size:clamp(25px,7vw,34px);line-height:1;margin:0}
+.lede{color:var(--ink-2);margin:0 0 16px;font-size:15.5px}
+
+.panel-box{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:8px}
+#panelHost svg.panel{width:100%;height:auto;display:block;touch-action:manipulation}
+.panel-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.panel-bar p{margin:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.zoom-btn{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:999px;
+  padding:11px 18px;min-height:44px;cursor:pointer}
+.zoom-btn:active{opacity:.75}
+
+.ctl{cursor:pointer}
+.ctl .hit{fill:transparent}
+.ring{fill:none;stroke:#B03A22;stroke-width:3;opacity:0}
+.ctl.on .ring{opacity:1}
+.ctl.on .cap{fill:#FFE08A;stroke:#B03A22}
+.ctl:focus-visible{outline:none}
+.ctl:focus-visible .ring{opacity:1;stroke-dasharray:6 4}
+
+.fs{position:fixed;inset:0;z-index:100;background:#0C1219;
+  display:flex;align-items:center;justify-content:center;overscroll-behavior:contain;overflow:hidden}
+.fs[hidden]{display:none}
+.fs-rot{position:relative;line-height:0;width:100vw;flex:0 0 auto}
+@media (orientation:portrait){ .fs-rot{transform:rotate(90deg)} }
+.fs-rot svg.panel{display:block;width:100%;height:auto}
+.fs-close,.fs-tip{position:absolute;z-index:4;font-family:var(--mono);
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;line-height:1}
+.fs-close{top:2%;right:1.6%;background:#16283F;color:#EBE8DE;border:0;
+  border-radius:999px;padding:11px 16px;min-height:42px;cursor:pointer}
+.fs-close:active{opacity:.75}
+.fs-tip{left:1.6%;bottom:3%;color:#8FA0B4;pointer-events:none}
+
+.pop{position:absolute;z-index:3;background:var(--lcd);color:var(--lcd-ink);
+  border:1px solid #6E8880;border-radius:4px;padding:.75em .85em;line-height:1.4;
+  box-shadow:0 8px 26px rgba(0,0,0,.45);text-align:left}
+.pop[hidden]{display:none}
+.pop h4{margin:0 0 .3em;font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:1.3em;line-height:1.05;letter-spacing:.02em}
+.pop p{margin:0;font-size:1em}
+.pop .num{font-family:var(--mono);font-size:.75em;opacity:.65;letter-spacing:.1em;display:block;margin-bottom:.15em}
+.pop::after{content:"";position:absolute;width:.62em;height:.62em;background:var(--lcd);
+  border:1px solid #6E8880;transform:rotate(45deg)}
+.pop.pr::after{left:-.35em;top:calc(var(--cy,50%) - .31em);border-right:0;border-top:0}
+.pop.pl::after{right:-.35em;top:calc(var(--cy,50%) - .31em);border-left:0;border-bottom:0}
+.pop.pb::after{top:-.35em;left:calc(50% - .31em);border-right:0;border-bottom:0}
+.pop.pt::after{bottom:-.35em;left:calc(50% - .31em);border-left:0;border-top:0}
+
+.ctl-list{margin-top:18px}
+.grp{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--live);margin:26px 0 0;padding:0 0 7px;border-bottom:1.5px solid var(--ink);font-weight:600}
+.grp:first-child{margin-top:0}
+.row{border-bottom:1px solid var(--rule)}
+.row>summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;padding:15px 4px;min-height:56px}
+.row>summary::-webkit-details-marker{display:none}
+.row>summary:active{background:var(--card)}
+.badge{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--muted);min-width:26px}
+.nm{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.03em;
+  font-size:20px;line-height:1.05;flex:1}
+.chev{font-family:var(--mono);color:var(--muted);font-size:18px;line-height:1}
+.row[open] .chev,.row[open] .nm{color:var(--live)}
+
+.lcd{background:var(--lcd);color:var(--lcd-ink);border-radius:3px;padding:15px 15px 16px;margin:0 0 15px;
+  box-shadow:inset 0 0 0 3px rgba(0,0,0,.06);
+  background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.04) 0 1px,transparent 1px 3px)}
+.lcd p{margin:0;font-size:15.5px;line-height:1.55}
+.lcd .tip{font-family:var(--mono);font-size:13.5px;line-height:1.5;
+  border-top:1px solid rgba(16,35,29,.3);padding-top:10px;margin-top:11px}
+.lcd .tip b{display:block;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  font-size:10.5px;opacity:.72;margin-bottom:3px}
+
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;border-top:1px solid var(--rule)}
+ol.steps li{counter-increment:s;padding:14px 0 15px 46px;border-bottom:1px solid var(--rule);position:relative}
+ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:16px;
+  font-family:var(--mono);font-size:12px;font-weight:600;color:var(--live)}
+ol.steps b{font-weight:600}
+ol.steps span{display:block;color:var(--ink-2);font-size:15px;margin-top:3px}
+
+.bd{padding:0 0 20px}
+.bd p{margin:0 0 12px;font-size:15.5px;color:var(--ink-2)}
+.bd p b,.bd li b{color:var(--ink);font-weight:600}
+.bd ul{margin:0 0 14px;padding-left:19px}
+.bd li{margin-bottom:8px;font-size:15.5px;color:var(--ink-2)}
+
+.tbl{border-top:1px solid var(--ink);margin:0 0 16px}
+.tbl .r{display:grid;grid-template-columns:1fr;gap:1px 14px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.tbl .k{font-family:var(--mono);font-size:13.5px;font-weight:600}
+.tbl .v{font-size:15px;color:var(--ink-2)}
+@media (min-width:560px){.tbl .r{grid-template-columns:minmax(150px,34%) 1fr}}
+.m{font-family:var(--mono);font-size:.9em;background:color-mix(in srgb,var(--ink) 9%,transparent);padding:1px 5px;border-radius:2px}
+
+.warn{border-left:3px solid var(--live);background:var(--card);padding:12px 14px;margin:0 0 15px}
+.warn b{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--live);display:block;margin-bottom:3px}
+.warn p{margin:0 0 8px;font-size:15px}
+.warn p:last-child{margin-bottom:0}
+.warn.big{border-left-width:5px}
+
+.top{display:block;margin:26px 0 0;text-align:center;font-family:var(--mono);font-size:12px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:14px}
+footer{margin-top:34px;border-top:1.5px solid var(--ink);padding-top:14px;
+  font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.75}
+
+@media print{
+  body{background:#fff;color:#000;font-size:11pt}
+  .jump,.panel-bar,.top,.fs{display:none}
+  .lcd{background:#fff;color:#000;box-shadow:none;border:1px solid #999;background-image:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero" id="top">
+  <p class="brand">DeWalt · Taller de Madera · MAD-004</p>
+  <h1>Sierra<br>ingletadora</h1>
+  <p class="tagline">Cortes a escuadra, a inglete y en bisel</p>
+  <dl class="strip"><div><dt>Modelo</dt><dd>DW705 · Type 8</dd></div><div><dt>Disco</dt><dd>12" · 305 mm</dd></div><div><dt>Motor</dt><dd>120 V · 15 A</dd></div><div><dt>Velocidad</dt><dd>4,000 RPM</dd></div></dl>
+</header>
+
+<div class="warn big" style="margin-top:18px">
+  <b>Lee esto primero</b>
+  <p>El riesgo de esta máquina es <b>amputación</b>, y casi siempre pasa por lo mismo: sujetar la pieza con la mano demasiado cerca, o cruzar el brazo por delante del disco.</p>
+  <p>Dos reglas que no se negocian: <b>prensa</b> en toda pieza menor a 20 cm, y <b>esperar a que el disco se detenga</b> antes de levantar el brazo.</p>
+</div>
+
+<nav class="jump" aria-label="Secciones">
+  <ul><li><a href="#partes">Las partes</a></li><li><a href="#antes">Antes de cortar</a></li><li><a href="#uso">Cómo se corta</a></li><li><a href="#seguridad">Seguridad</a></li><li><a href="#limpieza">Limpieza</a></li><li><a href="#ficha">Ficha técnica</a></li></ul>
+</nav>
+
+<section id="partes">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Las partes</h2></div>
+  <p class="lede">La vista de arriba enseña lo que importa: dónde va la pieza, dónde va la prensa y dónde no van las manos.</p>
+  <div class="panel-box">
+    <div id="panelHost">
+    <svg class="panel" id="svgPanel" viewBox="0 0 800 452" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema de la sierra ingletadora vista de frente y de la mesa vista desde arriba">
+      <defs><style>
+        .t{font-family:Helvetica,Arial,sans-serif;fill:#16283F}
+        .tc{font-family:Helvetica,Arial,sans-serif;fill:#16283F;text-anchor:middle;pointer-events:none}
+        .lb{font-family:Helvetica,Arial,sans-serif;fill:#6F7787;font-size:11px;text-anchor:middle;pointer-events:none}
+        .lbl{font-family:Helvetica,Arial,sans-serif;fill:#6F7787;font-size:11px;pointer-events:none}
+        .dim{font-family:"IBM Plex Mono",monospace;fill:#B03A22;font-size:10.5px;text-anchor:middle;pointer-events:none}
+        .num{font-family:"IBM Plex Mono",monospace;fill:#FFFFFF;font-size:11px;font-weight:600;text-anchor:middle;pointer-events:none}
+        .peligro{fill:#B03A22;opacity:.13}
+        .cap:not([fill]){fill:#EFEDE6} .cap:not([stroke]){stroke:#B5B0A3} .cap{stroke-width:1}
+        .met:not([fill]){fill:#D8D4CA} .met:not([stroke]){stroke:#9A948A} .met{stroke-width:1}
+        .cue:not([fill]){fill:#B03A22} .cue:not([stroke]){stroke:#8A2D1B} .cue{stroke-width:1}
+      </style></defs>
+
+      <rect x="0" y="0" width="800" height="452" fill="#F2F0E9"/>
+      <text class="t" x="40" y="32" font-size="15" font-weight="700">Sierra ingletadora · partes y posición de la pieza</text>
+      <text class="t" x="40" y="50" font-size="11" fill="#6F7787">Esquema, no está a escala</text>
+      <line x1="400" y1="64" x2="400" y2="424" stroke="#CFC9BA" stroke-dasharray="5 5"/>
+      <text class="tc" x="206" y="80" font-size="12" font-weight="700" letter-spacing="1">VISTA DE FRENTE</text>
+      <text class="tc" x="596" y="80" font-size="12" font-weight="700" letter-spacing="1">LA MESA VISTA DESDE ARRIBA</text>
+
+      <!-- ================= VISTA DE FRENTE ================= -->
+      <line x1="92" y1="406" x2="344" y2="406" stroke="#9A948A" stroke-width="2"/>
+      <rect class="met" x="114" y="358" width="192" height="24" rx="2"/>
+      <text class="lb" x="210" y="396" font-size="10">base</text>
+
+      <!-- 04 tope trasero (va detrás del disco) -->
+      <g class="ctl" data-id="tope" role="button" tabindex="0" aria-label="Tope trasero">
+        <rect class="ring" x="128" y="296" width="164" height="48" rx="2"/>
+        <rect class="met" x="134" y="302" width="152" height="42" fill="#E0DBD0"/>
+        <line x1="112" y1="322" x2="126" y2="322" stroke="#B03A22" stroke-width="1.4"/><circle cx="112" cy="322" r="11" fill="#B03A22"/><text class="num" x="112" y="326">4</text>
+        <rect class="hit" x="128" y="296" width="36" height="48"/>
+        <rect class="hit" x="256" y="296" width="36" height="48"/>
+      </g>
+
+      <!-- 08 mesa giratoria -->
+      <g class="ctl" data-id="mesa" role="button" tabindex="0" aria-label="Mesa giratoria">
+        <rect class="ring" x="128" y="338" width="164" height="26" rx="2"/>
+        <rect class="cap" x="134" y="344" width="152" height="16" rx="2" fill="#EFEDE6" stroke="#A9A295"/>
+        <line x1="320" y1="352" x2="304" y2="352" stroke="#B03A22" stroke-width="1.4"/><circle cx="320" cy="352" r="11" fill="#B03A22"/><text class="num" x="320" y="356">8</text>
+        <rect class="hit" x="128" y="338" width="164" height="26"/>
+      </g>
+
+      <!-- brazo y motor -->
+      <line x1="256" y1="266" x2="298" y2="214" stroke="#BFB9AC" stroke-width="16" stroke-linecap="round"/>
+      <ellipse class="met" cx="310" cy="204" rx="32" ry="21" fill="#D8D4CA"/>
+      <text class="lb" x="310" y="208" font-size="9.5">motor</text>
+
+      <!-- 03 disco -->
+      <g class="ctl" data-id="disco" role="button" tabindex="0" aria-label="Disco de 12 pulgadas">
+        <circle class="ring" cx="210" cy="286" r="60"/>
+        <circle cx="210" cy="286" r="54" fill="#CFCAC0" stroke="#8A8479"/>
+        <circle cx="210" cy="286" r="9" fill="#9A948A" stroke="#7A7469"/>
+        <g stroke="#6F6A60" stroke-width="2">
+          <line x1="210" y1="340" x2="210" y2="332"/><line x1="183" y1="333" x2="187" y2="326"/>
+          <line x1="237" y1="333" x2="233" y2="326"/><line x1="163" y1="313" x2="170" y2="309"/>
+          <line x1="257" y1="313" x2="250" y2="309"/>
+        </g>
+        <line x1="118" y1="266" x2="158" y2="280" stroke="#B03A22" stroke-width="1.4"/><circle cx="118" cy="266" r="11" fill="#B03A22"/><text class="num" x="118" y="270">3</text>
+        <circle class="hit" cx="210" cy="320" r="34"/>
+      </g>
+
+      <!-- 02 guarda -->
+      <g class="ctl" data-id="guarda" role="button" tabindex="0" aria-label="Guarda retráctil">
+        <path class="ring" d="M150,286 A60,60 0 0 1 270,286 Z" fill="none"/>
+        <path d="M156,286 A54,54 0 0 1 264,286 Z" fill="#C4BEB2" stroke="#8A8479" opacity=".95"/>
+        <path d="M156,286 A54,54 0 0 0 264,286 Z" fill="#CBD9E0" stroke="#8A9AA3" opacity=".5"/>
+        <circle cx="170" cy="252" r="11" fill="#B03A22"/><text class="num" x="170" y="256">2</text>
+        <path class="hit" d="M156,286 A54,54 0 0 1 264,286 Z"/>
+      </g>
+
+      <!-- 01 mango y gatillo -->
+      <g class="ctl" data-id="gatillo" role="button" tabindex="0" aria-label="Mango y gatillo">
+        <rect class="ring" x="160" y="160" width="100" height="52" rx="14"/>
+        <rect class="met" x="166" y="166" width="88" height="28" rx="14" fill="#D8D4CA"/>
+        <rect x="192" y="194" width="32" height="13" rx="3" fill="#B03A22" stroke="#8A2D1B"/>
+        <line x1="278" y1="178" x2="258" y2="184" stroke="#B03A22" stroke-width="1.4"/><circle cx="278" cy="178" r="11" fill="#B03A22"/><text class="num" x="278" y="182">1</text>
+        <rect class="hit" x="160" y="160" width="100" height="52"/>
+      </g>
+
+      <!-- 06 bisel -->
+      <g class="ctl" data-id="bisel" role="button" tabindex="0" aria-label="Ajuste de bisel">
+        <circle class="ring" cx="332" cy="282" r="20"/>
+        <line x1="306" y1="282" x2="320" y2="282" stroke="#9A948A" stroke-width="4"/>
+        <circle class="met" cx="332" cy="282" r="14" fill="#C9C3B6" stroke="#8A8479"/>
+        <line x1="332" y1="272" x2="332" y2="292" stroke="#8A8479" stroke-width="2"/>
+        <line x1="358" y1="254" x2="342" y2="270" stroke="#B03A22" stroke-width="1.4"/><circle cx="358" cy="254" r="11" fill="#B03A22"/><text class="num" x="358" y="258">6</text>
+        <circle class="hit" cx="332" cy="282" r="20"/>
+      </g>
+
+      <text class="tc" x="206" y="438" font-size="10.5" fill="#6F7787">El disco baja hacia la mesa. Sube solo cuando sueltas.</text>
+
+      <!-- ================= VISTA SUPERIOR ================= -->
+      <rect class="met" x="466" y="204" width="260" height="172" rx="6" fill="#DFDAD0"/>
+      <circle class="cap" cx="596" cy="298" r="78" fill="#EFEDE6" stroke="#A9A295"/>
+      <rect class="met" x="466" y="228" width="260" height="28" fill="#E0DBD0"/>
+      <text class="lb" x="506" y="247" font-size="10">tope</text>
+
+      <!-- ranura del disco -->
+      <rect x="590" y="228" width="12" height="134" fill="#9A948A"/>
+      <text class="lb" x="648" y="196" font-size="10">por aquí baja el disco</text>
+
+      <!-- 05 escala de inglete -->
+      <g class="ctl" data-id="inglete" role="button" tabindex="0" aria-label="Escala de inglete">
+        <path class="ring" d="M538,352 A78,78 0 0 0 654,352" fill="none"/>
+        <path d="M542,348 A72,72 0 0 0 650,348" fill="none" stroke="#8A8479" stroke-width="2"/>
+        <g stroke="#8A8479" stroke-width="1.6">
+          <line x1="596" y1="370" x2="596" y2="360"/><line x1="630" y1="361" x2="626" y2="352"/>
+          <line x1="562" y1="361" x2="566" y2="352"/>
+        </g>
+        <text class="lb" x="596" y="390" font-size="9.5">0°</text>
+        <text class="lb" x="534" y="372" font-size="9.5">45°</text>
+        <text class="lb" x="658" y="372" font-size="9.5">45°</text>
+        <line x1="486" y1="356" x2="548" y2="354" stroke="#B03A22" stroke-width="1.4"/><circle cx="486" cy="356" r="11" fill="#B03A22"/><text class="num" x="486" y="360">5</text>
+        <path class="hit" d="M538,352 A78,78 0 0 0 654,352 Z"/>
+      </g>
+
+      <!-- pieza y prensa -->
+      <rect x="614" y="256" width="112" height="36" fill="#D8B07A" stroke="#A8824F"/>
+      <text class="lb" x="670" y="278" font-size="9.5" fill="#6B5636">la pieza</text>
+
+      <!-- 07 prensa -->
+      <g class="ctl" data-id="prensa" role="button" tabindex="0" aria-label="Prensa de sujeción">
+        <circle class="ring" cx="700" cy="274" r="19"/>
+        <circle class="met" cx="700" cy="274" r="13" fill="#C9C3B6" stroke="#8A8479"/>
+        <circle cx="700" cy="274" r="5" fill="#8A8479"/>
+        <line x1="744" y1="246" x2="712" y2="264" stroke="#B03A22" stroke-width="1.4"/><circle cx="744" cy="246" r="11" fill="#B03A22"/><text class="num" x="744" y="250">7</text>
+        <circle class="hit" cx="700" cy="274" r="19"/>
+      </g>
+
+      <!-- 09 zona de manos -->
+      <g class="ctl" data-id="manos" role="button" tabindex="0" aria-label="Zona prohibida para las manos">
+        <rect class="peligro" x="496" y="256" width="86" height="70" rx="4"/>
+        <rect class="ring" x="496" y="256" width="86" height="70" rx="4"/>
+        <circle cx="539" cy="291" r="11" fill="#B03A22"/><text class="num" x="539" y="295">9</text>
+        <rect class="hit" x="496" y="256" width="86" height="70"/>
+      </g>
+
+      <text class="tc" x="596" y="412" font-size="12" font-weight="700" fill="#B03A22" letter-spacing=".5">LA PIEZA, PEGADA AL TOPE Y SUJETA</text>
+      <text class="tc" x="596" y="430" font-size="11" fill="#6F7787">La mano libre, lejos del disco. Nunca cruces el brazo por delante.</text>
+
+    </svg>
+    </div>
+    <div class="panel-bar">
+      <p>Toca cualquier parte del esquema</p>
+      <button class="zoom-btn" id="zoom" type="button">Ver en grande</button>
+    </div>
+  </div>
+  <div class="ctl-list">
+    <p class="grp">Controles</p>
+    <details class="row" id="c-gatillo" data-short="El gatillo sólo funciona mientras lo aprietas. Suéltalo y el disco frena y la guarda baja sola."><summary><span class="badge">01</span><span class="nm">Mango y gatillo</span><span class="chev">+</span></summary><div class="lcd"><p>El motor arranca al apretar el gatillo y se detiene al soltarlo. <b>No se queda encendido</b>: no hay botón de bloqueo que valga.</p>
+      <p>Sujeta el mango con una mano y la pieza o la prensa con la otra. Nunca con las dos manos arriba y la pieza suelta.</p>
+      <div class="tip"><b>La secuencia</b>Aprieta el gatillo con el disco <b>arriba</b>, espera a que alcance velocidad, y hasta entonces baja.</div></div></details>
+    <details class="row" id="c-guarda" data-short="Se levanta sola al bajar el disco y vuelve a cubrirlo al subir. Si no baja sola, la máquina no se usa."><summary><span class="badge">02</span><span class="nm">Guarda retráctil</span><span class="chev">+</span></summary><div class="lcd"><p>La parte de arriba es fija; la de abajo es <b>retráctil</b> y transparente. Se levanta sola conforme bajas el brazo y vuelve a cubrir el disco cuando subes.</p>
+      <p><b>Revisa antes de cada uso</b> que baje sola y completa. Si se queda atorada, si está rota o si alguien la amarró para que no estorbe, la máquina no se usa y se reporta.</p>
+      <div class="tip"><b>Nunca</b>Trabar, amarrar o quitar la guarda. Es lo único que hay entre el disco y tu mano cuando el brazo sube.</div></div></details>
+    <details class="row" id="c-disco" data-short="305 mm girando a 4,000 RPM. Deja que alcance velocidad antes de bajar y que se detenga antes de subir."><summary><span class="badge">03</span><span class="nm">Disco de 12"</span><span class="chev">+</span></summary><div class="lcd"><p>Disco de <span class="m">12&quot;</span> (305 mm) a <b>4,000 RPM</b>. El que está montado es de uso general.</p>
+      <p>Revisa antes de usar: sin dientes rotos, sin grietas, sin resina acumulada y bien apretado. Un disco dañado se puede fracturar en marcha.</p>
+      <div class="tip"><b>Para cambiarlo</b>Desconecta la máquina del contacto. No basta con soltar el gatillo.</div></div></details>
+    <details class="row" id="c-tope" data-short="La pieza va pegada a él en toda su longitud. Si no apoya parejo, el corte sale chueco y la pieza gira."><summary><span class="badge">04</span><span class="nm">Tope trasero</span><span class="chev">+</span></summary><div class="lcd"><p>Es la pared de atrás contra la que se apoya la pieza. Tiene que quedar pegada <b>en toda su longitud</b>.</p>
+      <p>Si la pieza está arqueada, apóyala con la panza hacia el tope, nunca al revés: una pieza que sólo toca en las puntas se mece a media corte, se traba con el disco y gira.</p></div></details>
+    <details class="row" id="c-inglete" data-short="Gira la mesa para cortar en ángulo. Traba la palanca y verifica en un retazo antes de la pieza buena."><summary><span class="badge">05</span><span class="nm">Escala de inglete</span><span class="chev">+</span></summary><div class="lcd"><p>Gira la mesa para cortar en ángulo, típicamente de 0° a 45° a cada lado. Tiene retenes en los ángulos más usados.</p>
+      <p><b>Traba la palanca</b> después de ajustar. Una mesa que se mueve a medio corte arruina la pieza y puede trabar el disco.</p>
+      <div class="tip"><b>Antes de la pieza buena</b>Corta un retazo y revisa el ángulo con escuadra. La escala se desajusta con el uso y con los golpes.</div></div></details>
+    <details class="row" id="c-bisel" data-short="Inclina el cabezal para cortar en ángulo respecto a la cara. Combinado con el inglete da el corte compuesto."><summary><span class="badge">06</span><span class="nm">Ajuste de bisel</span><span class="chev">+</span></summary><div class="lcd"><p>Inclina todo el cabezal para que el disco entre en ángulo respecto a la cara de la pieza.</p>
+      <p>Esto es lo que la hace <b>compuesta</b>: puedes combinar inglete (mesa girada) y bisel (cabezal inclinado) en un solo corte, que es como se arman marcos y molduras de corona.</p>
+      <div class="tip"><b>Ojo</b>Con el cabezal inclinado, la guarda y el disco quedan más cerca de tu mano del lado de la inclinación. Reacomódate.</div></div></details>
+    <p class="grp">La pieza</p>
+    <details class="row" id="c-prensa" data-short="Sujeta la pieza contra el tope y la mesa. Obligatoria en piezas cortas: es lo que sustituye a tu mano."><summary><span class="badge">07</span><span class="nm">Prensa de sujeción</span><span class="chev">+</span></summary><div class="lcd"><p>Aprieta la pieza contra el tope y contra la mesa. Es lo que te permite mantener las dos manos lejos del disco.</p>
+      <p>En piezas cortas <b>no es opcional</b>: es la única manera de cortarlas sin tener los dedos a centímetros del disco.</p>
+      <div class="tip"><b>Si no hay prensa disponible</b>No cortes la pieza corta. Corta primero una pieza larga y recórtala después, o pide el dispositivo al encargado.</div></div></details>
+    <details class="row" id="c-mesa" data-short="Gira para los cortes a inglete y sostiene la pieza. Debe estar limpia de recortes y aserrín."><summary><span class="badge">08</span><span class="nm">Mesa giratoria</span><span class="chev">+</span></summary><div class="lcd"><p>Gira junto con el tope para los cortes a inglete, y es donde apoya la pieza.</p>
+      <p>Mantenla <b>limpia</b>. Un recorte olvidado junto al disco se convierte en proyectil al siguiente corte, y el aserrín acumulado impide que la pieza apoye plana.</p>
+      <div class="tip"><b>Los recortes</b>Retíralos con el disco <b>detenido</b> y con un palo o una brocha, nunca con la mano mientras gira.</div></div></details>
+    <p class="grp">Lo que no se negocia</p>
+    <details class="row" id="c-manos" data-short="A los lados del disco, nada de manos. Y nunca cruces el brazo por delante para sujetar del otro lado."><summary><span class="badge">09</span><span class="nm">Dónde no van las manos</span><span class="chev">+</span></summary><div class="lcd"><p>Hay una zona a cada lado del disco donde <b>no van las manos</b>, ni siquiera para detener el recorte.</p>
+      <p>El error que más amputa en esta máquina es <b>cruzar el brazo</b> por delante del disco para sujetar la pieza del otro lado. Si necesitas sujetar de ese lado, usa la prensa o reacomoda la pieza; no cruces.</p>
+      <div class="tip"><b>Regla de los 20 cm</b>Nada menor a 20 cm se corta sin prensa. Y el recorte suelto nunca se detiene con la mano: se deja caer.</div></div></details>
+  </div>
+  <a class="top" href="#top">↑ Volver arriba</a>
+</section>
+
+<section id="antes">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Antes de cortar</h2></div>
+  <p class="lede">Siete revisiones.</p>
+
+  <ol class="steps">
+    <li><b>Revisa la guarda</b><span>Baja el brazo despacio sin encender y suéltalo: la guarda retráctil debe subir y bajar sola, sin atorarse.</span></li>
+    <li><b>Revisa el disco</b><span>Sin dientes rotos, sin grietas, bien apretado, girando libre con la mano.</span></li>
+    <li><b>Revisa la pieza</b><span>Sin clavos ni grapas. Si está arqueada, la panza va contra el tope.</span></li>
+    <li><b>Ajusta y traba los ángulos</b><span>Inglete y bisel. Prueba en un retazo con escuadra.</span></li>
+    <li><b>Sujeta la pieza</b><span>Pegada al tope en toda su longitud, con prensa si mide menos de 20 cm.</span></li>
+    <li><b>Despeja la mesa</b><span>Sin recortes, sin herramienta, sin lápiz, sin el metro.</span></li>
+    <li><b>Ponte el equipo</b><span>Goggles y protección auditiva. Sin guantes, sin mangas sueltas.</span></li>
+  </ol>
+
+  <a class="top" href="#top">↑ Volver arriba</a>
+</section>
+
+<section id="uso">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Cómo se corta</h2></div>
+  <p class="lede">Un corte, de principio a fin.</p>
+
+  <ol class="steps">
+    <li><b>Marca la pieza</b><span>Del lado del recorte, no del lado que te sirve. El disco se lleva unos 3 mm.</span></li>
+    <li><b>Acomódate</b><span>De frente a la máquina, ligeramente a un lado del disco. Nunca en línea con él.</span></li>
+    <li><b>Aprieta el gatillo con el disco arriba</b><span>Espera dos o tres segundos a que alcance su velocidad.</span></li>
+    <li><b>Baja firme y parejo</b><span>Sin forzar. Si el motor batalla, estás bajando muy rápido: afloja.</span></li>
+    <li><b>Mantén abajo hasta terminar el corte</b><span>Completo, hasta pasar del otro lado de la pieza.</span></li>
+    <li><b>Suelta el gatillo y espera</b><span>Con el disco todavía abajo. Espera a que se detenga <b>por completo</b>.</span></li>
+    <li><b>Hasta entonces levanta el brazo</b><span>Si lo levantas girando, el disco agarra el recorte y lo avienta.</span></li>
+  </ol>
+  <div class="warn"><b>El error más común</b><p>Levantar el brazo antes de que el disco se detenga. Es lo que lanza los recortes y lo que arruina más discos.</p></div>
+
+  <a class="top" href="#top">↑ Volver arriba</a>
+</section>
+
+<section id="seguridad">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Seguridad</h2></div>
+  <p class="lede">Qué puede salir mal y cómo se evita.</p>
+
+  <div class="warn big"><b>Amputación</b>
+    <p>Es el riesgo real de esta máquina, y casi siempre pasa igual: la mano sujetando la pieza demasiado cerca, o el brazo cruzado por delante del disco. Prensa siempre que la pieza sea corta.</p></div>
+  <div class="warn"><b>Proyectiles</b>
+    <p>Los recortes salen disparados si el disco los toca girando. No los detengas con la mano, no los retires con el disco en movimiento, y no dejes nada suelto sobre la mesa.</p></div>
+  <div class="warn"><b>La guarda</b>
+    <p>Si no baja sola, la máquina no se usa. No la amarres, no la trabes, no la quites.</p></div>
+  <div class="tbl">
+    <div class="r"><div class="k">Obligatorio</div><div class="v">Goggles · protección auditiva · prensa en piezas cortas</div></div>
+    <div class="r"><div class="k">Prohibido</div><div class="v">Guantes · cruzar el brazo frente al disco · levantar con el disco girando · trabar la guarda</div></div>
+    <div class="r"><div class="k">Pieza mínima</div><div class="v">20 cm sin prensa. Con prensa, lo que el dispositivo permita sujetar con seguridad.</div></div>
+    <div class="r"><div class="k">Al terminar</div><div class="v">Brazo abajo y trabado, mesa limpia, máquina desconectada si no se va a usar más.</div></div>
+  </div>
+
+  <a class="top" href="#top">↑ Volver arriba</a>
+</section>
+
+<section id="limpieza">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Limpieza y cuidado</h2></div>
+  <p class="lede">Al terminar, siempre.</p>
+
+  <div class="bd">
+    <ul>
+      <li><b>Aserrín.</b> Aspira el motor, la base y el canal del disco al terminar. El aserrín acumulado tapa la ventilación y calienta el motor.</li>
+      <li><b>Guarda.</b> Límpiala y revisa su resorte. Si se mueve lento o rasposo, repórtalo.</li>
+      <li><b>Disco.</b> Quita la resina con limpiador específico. Un disco con resina corta mal, calienta y quema la madera.</li>
+      <li><b>Mesa y tope.</b> Sin recortes y sin aserrín pegado, para que la pieza apoye plana.</li>
+      <li><b>Al terminar.</b> Baja el brazo y tráncalo, para que el disco quede guardado y nadie lo golpee.</li>
+    </ul>
+  </div>
+
+  <a class="top" href="#top">↑ Volver arriba</a>
+</section>
+
+<section id="ficha">
+  <div class="sec-head"><span class="sec-num">06</span><h2>Ficha técnica</h2></div>
+  <p class="lede">Datos tomados de la placa de la máquina.</p>
+
+  <div class="tbl">
+    <div class="r"><div class="k">Marca y modelo</div><div class="v">DeWalt DW705 · Type 8 · sierra ingletadora compuesta</div></div>
+    <div class="r"><div class="k">Disco</div><div class="v">12&quot; (305 mm)</div></div>
+    <div class="r"><div class="k">Motor</div><div class="v">120 V CA · 15 A · 50/60 Hz · doble aislamiento</div></div>
+    <div class="r"><div class="k">Velocidad</div><div class="v">4,000 RPM</div></div>
+    <div class="r"><div class="k">No. de serie</div><div class="v">85097</div></div>
+    <div class="r"><div class="k">N° de inventario UVM</div><div class="v">2216642 · MEX01-0014-M18100092120</div></div>
+    <div class="r"><div class="k">Escenario</div><div class="v">Taller de Madera · CedeTec · UVM Toluca</div></div>
+    <div class="r"><div class="k">Código permanente</div><div class="v">MAD-004</div></div>
+  </div>
+
+  <a class="top" href="#top">↑ Volver arriba</a>
+</section>
+
+<footer>
+<p>Guía de operación del Taller de Madera, CedeTec · UVM Campus Toluca.<br>
+  Las instrucciones del fabricante y el encargado del taller mandan sobre esta guía.<br>
+  MAD-004 · Versión 1.0 · Diciembre de 2026.</p>
+</footer>
+
+</div>
+
+<div class="fs" id="fs" hidden>
+  <div class="fs-rot" id="fsRot">
+    <button class="fs-close" id="fsClose" type="button">Cerrar ✕</button>
+    <span class="fs-tip" id="fsTip">Toca cualquier elemento</span>
+    <div class="pop" id="pop" hidden></div>
+  </div>
+</div>
+
+<script>
+
+(function(){
+  var svg = document.getElementById('svgPanel');
+  var host= document.getElementById('panelHost');
+  var fs  = document.getElementById('fs');
+  var rot = document.getElementById('fsRot');
+  var pop = document.getElementById('pop');
+  var tip = document.getElementById('fsTip');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.row'));
+  var ctls = Array.prototype.slice.call(document.querySelectorAll('.ctl'));
+  var VB_FULL = {minx:0, miny:0, w:800, h:452};
+  var VB_CROP = {minx:30, miny:62, w:740, h:382};
+  var VB_MINX = VB_FULL.minx, VB_MINY = VB_FULL.miny, VB_W = VB_FULL.w, VB_H = VB_FULL.h;
+  var RATIO = VB_W / VB_H, activeG = null;
+
+  function setCrop(on){
+    var vb = on ? VB_CROP : VB_FULL;
+    VB_MINX = vb.minx; VB_MINY = vb.miny; VB_W = vb.w; VB_H = vb.h;
+    RATIO = VB_W / VB_H;
+    svg.setAttribute('viewBox', vb.minx+' '+vb.miny+' '+vb.w+' '+vb.h);
+  }
+  function viewportSize(){
+    var vv = window.visualViewport;
+    return {w:(vv&&vv.width)||window.innerWidth, h:(vv&&vv.height)||window.innerHeight};
+  }
+  function sizeFS(){
+    if(fs.hidden) return;
+    var v = viewportSize();
+    fs.style.width = v.w+'px'; fs.style.height = v.h+'px';
+    var w = (v.h >= v.w) ? Math.min(v.h, v.w*RATIO) : Math.min(v.w, v.h*RATIO);
+    rot.style.width = w+'px'; rot.style.height = 'auto';
+  }
+
+  var DATA = {};
+  rows.forEach(function(r){
+    var id = r.id.replace(/^c-/,'');
+    DATA[id] = { badge:r.querySelector('.badge').textContent,
+                 title:r.querySelector('.nm').textContent,
+                 short:r.getAttribute('data-short') || r.querySelector('.lcd p').textContent };
+  });
+  function highlight(id){ ctls.forEach(function(g){ g.classList.toggle('on', g.dataset.id===id); }); }
+
+  rows.forEach(function(r){
+    r.addEventListener('toggle', function(){
+      if(r.open) rows.forEach(function(o){ if(o!==r) o.open=false; });
+      var open=null; rows.forEach(function(o){ if(o.open) open=o.id.replace(/^c-/,''); });
+      if(fs.hidden) highlight(open);
+    });
+  });
+
+  function hidePop(){ pop.hidden=true; activeG=null; highlight(null); }
+  function placePop(g){
+    var b = g.getBBox();
+    var sc = svg.getBoundingClientRect().width / VB_W;
+    if(!sc) return;
+    var W = rot.clientWidth, H = rot.clientHeight;
+    var bx=(b.x-VB_MINX)*sc, by=(b.y-VB_MINY)*sc, bw=b.width*sc, bh=b.height*sc;
+    pop.style.fontSize = Math.max(9, Math.min(15, W*0.0185))+'px';
+    pop.style.maxWidth = Math.min(W*0.34, 300)+'px';
+    pop.style.left='0px'; pop.style.top='0px';
+    var pw=pop.offsetWidth, ph=pop.offsetHeight;
+    var gap=Math.max(8, W*0.012), left, top, cls;
+    if(bx+bw+gap+pw <= W-6){ left=bx+bw+gap; cls='pr'; }
+    else if(bx-gap-pw >= 6){ left=bx-gap-pw; cls='pl'; }
+    else { left=Math.min(Math.max(bx+bw/2-pw/2,6), Math.max(6,W-pw-6));
+           cls=(by+bh+gap+ph <= H-6)?'pb':'pt'; }
+    if(cls==='pr'||cls==='pl') top=by+bh/2-ph/2;
+    else if(cls==='pb') top=by+bh+gap; else top=by-gap-ph;
+    top=Math.min(Math.max(top,6), Math.max(6,H-ph-6));
+    pop.className='pop '+cls; pop.style.left=left+'px'; pop.style.top=top+'px';
+    pop.style.setProperty('--cy', Math.min(Math.max(by+bh/2-top,10), Math.max(10,ph-10))+'px');
+  }
+  function showPop(g){
+    var d = DATA[g.dataset.id]; if(!d) return;
+    if(activeG===g){ hidePop(); return; }
+    activeG=g;
+    pop.innerHTML='<h4><span class="num">'+d.badge+'</span>'+d.title+'</h4><p>'+d.short+'</p>';
+    pop.hidden=false; highlight(g.dataset.id); placePop(g);
+    tip.style.visibility='hidden';
+  }
+  ctls.forEach(function(g){
+    function go(e){
+      if(e) e.stopPropagation();
+      if(!fs.hidden){ showPop(g); return; }
+      var r=document.getElementById('c-'+g.dataset.id); if(!r) return;
+      r.open=true; r.scrollIntoView({block:'center', behavior:'smooth'});
+    }
+    g.addEventListener('click', go);
+    g.addEventListener('keydown', function(e){
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(e); }
+    });
+  });
+
+  var zoom=document.getElementById('zoom');
+  function openFS(){
+    rot.insertBefore(svg, rot.firstChild);
+    fs.hidden=false; document.body.classList.add('lock');
+    tip.style.visibility='visible'; highlight(null);
+    setCrop(true); sizeFS();
+    try{
+      var p=document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+      if(p&&p.then) p.then(function(){
+        if(screen.orientation&&screen.orientation.lock){
+          var q=screen.orientation.lock('landscape'); if(q&&q.catch) q.catch(function(){});
+        }
+      }).catch(function(){});
+    }catch(e){}
+  }
+  function closeFS(){
+    hidePop(); host.appendChild(svg); fs.hidden=true;
+    fs.style.width=''; fs.style.height=''; rot.style.width=''; rot.style.height='';
+    setCrop(false); document.body.classList.remove('lock');
+    try{
+      if(screen.orientation&&screen.orientation.unlock) screen.orientation.unlock();
+      if(document.fullscreenElement&&document.exitFullscreen) document.exitFullscreen();
+    }catch(e){}
+  }
+  zoom.addEventListener('click', openFS);
+  document.getElementById('fsClose').addEventListener('click', function(e){ e.stopPropagation(); closeFS(); });
+  fs.addEventListener('click', function(){ if(!pop.hidden) hidePop(); });
+  pop.addEventListener('click', function(e){ e.stopPropagation(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key!=='Escape'||fs.hidden) return;
+    if(!pop.hidden) hidePop(); else closeFS();
+  });
+  function reflow(){ sizeFS(); if(!fs.hidden&&activeG) placePop(activeG); }
+  window.addEventListener('resize', reflow);
+  window.addEventListener('orientationchange', function(){ setTimeout(reflow,250); });
+  if(window.visualViewport) window.visualViewport.addEventListener('resize', reflow);
+  window.addEventListener('beforeprint', function(){
+    if(!fs.hidden) closeFS();
+    document.querySelectorAll('details').forEach(function(d){ d.open=true; });
+  });
+})();
+
+</script>
+</body>
+</html>

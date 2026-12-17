@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Sierra caladora KNOVA KN SS-162 · Taller de Madera</title>
+<meta name="description" content="Cómo se usa la sierra caladora KNOVA / REXON KN SS-162 del Taller de Madera del CedeTec: partes, montaje de la segueta, seguridad y limpieza.">
+<meta name="theme-color" content="#E4E1D6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121A24" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E4E1D6; --card:#F2F0E9; --ink:#16283F; --ink-2:#455670;
+  --rule:#C6C0B0; --muted:#6F7787; --live:#B03A22;
+  --lcd:#C6DDD6; --lcd-deep:#9FBDB4; --lcd-ink:#10231D;
+  --display:"Barlow Condensed",Impact,"Arial Narrow",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121A24; --card:#1B242F; --ink:#E6E9EC; --ink-2:#AFB7C0;
+        --rule:#2E3944; --muted:#8A939E; --live:#E8785A;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);
+  font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;overflow-wrap:break-word}
+body.lock{overflow:hidden}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px calc(56px + env(safe-area-inset-bottom))}
+a{color:var(--ink)}
+
+.hero{padding:22px 0 16px}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:700;text-transform:uppercase;
+   font-size:clamp(46px,13vw,92px);line-height:.85;margin:4px 0 8px}
+.tagline{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.05em;
+   font-size:clamp(17px,4.6vw,23px);line-height:1.15;margin:0 0 16px;color:var(--ink-2)}
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);
+   border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.strip div{background:var(--bg);padding:9px 10px 10px}
+.strip dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+.strip dd{margin:0;font-family:var(--mono);font-size:14px;font-weight:600}
+
+.jump{position:sticky;top:0;z-index:30;margin:0 -16px;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rule)}
+.jump ul{display:flex;overflow-x:auto;list-style:none;margin:0;padding:0 10px;scrollbar-width:none}
+.jump ul::-webkit-scrollbar{display:none}
+.jump a{display:block;white-space:nowrap;padding:13px 11px;text-decoration:none;
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.jump a:active{color:var(--ink)}
+
+section{margin-top:34px;scroll-margin-top:56px}
+.sec-head{display:flex;align-items:baseline;gap:10px;border-bottom:1.5px solid var(--ink);padding-bottom:6px;margin-bottom:14px}
+.sec-num{font-family:var(--mono);font-size:11px;color:var(--live);letter-spacing:.08em}
+h2{font-family:var(--display);font-weight:700;text-transform:uppercase;
+   font-size:clamp(25px,7vw,34px);line-height:1;margin:0}
+.lede{color:var(--ink-2);margin:0 0 16px;font-size:15.5px}
+
+.panel-box{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:8px}
+#panelHost svg.panel{width:100%;height:auto;display:block;touch-action:manipulation}
+.panel-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.panel-bar p{margin:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.zoom-btn{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:999px;
+  padding:11px 18px;min-height:44px;cursor:pointer}
+.zoom-btn:active{opacity:.75}
+
+.ctl{cursor:pointer}
+.ctl .hit{fill:transparent}
+.ring{fill:none;stroke:#B03A22;stroke-width:3;opacity:0}
+.ctl.on .ring{opacity:1}
+.ctl.on .cap{fill:#FFE08A;stroke:#B03A22}
+.ctl:focus-visible{outline:none}
+.ctl:focus-visible .ring{opacity:1;stroke-dasharray:6 4}
+
+.fs{position:fixed;inset:0;z-index:100;background:#0C1219;
+  display:flex;align-items:center;justify-content:center;overscroll-behavior:contain;overflow:hidden}
+.fs[hidden]{display:none}
+.fs-rot{position:relative;line-height:0;width:100vw;flex:0 0 auto}
+@media (orientation:portrait){ .fs-rot{transform:rotate(90deg)} }
+.fs-rot svg.panel{display:block;width:100%;height:auto}
+.fs-close,.fs-tip{position:absolute;z-index:4;font-family:var(--mono);
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;line-height:1}
+.fs-close{top:2%;right:1.6%;background:#16283F;color:#EBE8DE;border:0;
+  border-radius:999px;padding:11px 16px;min-height:42px;cursor:pointer}
+.fs-close:active{opacity:.75}
+.fs-tip{left:1.6%;bottom:3%;color:#8FA0B4;pointer-events:none}
+
+.pop{position:absolute;z-index:3;background:var(--lcd);color:var(--lcd-ink);
+  border:1px solid #6E8880;border-radius:4px;padding:.75em .85em;line-height:1.4;
+  box-shadow:0 8px 26px rgba(0,0,0,.45);text-align:left}
+.pop[hidden]{display:none}
+.pop h4{margin:0 0 .3em;font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:1.3em;line-height:1.05;letter-spacing:.02em}
+.pop p{margin:0;font-size:1em}
+.pop .num{font-family:var(--mono);font-size:.75em;opacity:.65;letter-spacing:.1em;display:block;margin-bottom:.15em}
+.pop::after{content:"";position:absolute;width:.62em;height:.62em;background:var(--lcd);
+  border:1px solid #6E8880;transform:rotate(45deg)}
+.pop.pr::after{left:-.35em;top:calc(var(--cy,50%) - .31em);border-right:0;border-top:0}
+.pop.pl::after{right:-.35em;top:calc(var(--cy,50%) - .31em);border-left:0;border-bottom:0}
+.pop.pb::after{top:-.35em;left:calc(50% - .31em);border-right:0;border-bottom:0}
+.pop.pt::after{bottom:-.35em;left:calc(50% - .31em);border-left:0;border-top:0}
+
+.ctl-list{margin-top:18px}
+.grp{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--live);margin:26px 0 0;padding:0 0 7px;border-bottom:1.5px solid var(--ink);font-weight:600}
+.grp:first-child{margin-top:0}
+.row{border-bottom:1px solid var(--rule)}
+.row>summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;padding:15px 4px;min-height:56px}
+.row>summary::-webkit-details-marker{display:none}
+.row>summary:active{background:var(--card)}
+.badge{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--muted);min-width:26px}
+.nm{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.03em;
+  font-size:20px;line-height:1.05;flex:1}
+.chev{font-family:var(--mono);color:var(--muted);font-size:18px;line-height:1}
+.row[open] .chev,.row[open] .nm{color:var(--live)}
+
+.lcd{background:var(--lcd);color:var(--lcd-ink);border-radius:3px;padding:15px 15px 16px;margin:0 0 15px;
+  box-shadow:inset 0 0 0 3px rgba(0,0,0,.06);
+  background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.04) 0 1px,transparent 1px 3px)}
+.lcd p{margin:0;font-size:15.5px;line-height:1.55}
+.lcd .tip{font-family:var(--mono);font-size:13.5px;line-height:1.5;
+  border-top:1px solid rgba(16,35,29,.3);padding-top:10px;margin-top:11px}
+.lcd .tip b{display:block;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  font-size:10.5px;opacity:.72;margin-bottom:3px}
+
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;border-top:1px solid var(--rule)}
+ol.steps li{counter-increment:s;padding:14px 0 15px 46px;border-bottom:1px solid var(--rule);position:relative}
+ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:16px;
+  font-family:var(--mono);font-size:12px;font-weight:600;color:var(--live)}
+ol.steps b{font-weight:600}
+ol.steps span{display:block;color:var(--ink-2);font-size:15px;margin-top:3px}
+
+.bd{padding:0 0 20px}
+.bd p{margin:0 0 12px;font-size:15.5px;color:var(--ink-2)}
+.bd p b,.bd li b{color:var(--ink);font-weight:600}
+.bd ul{margin:0 0 14px;padding-left:19px}
+.bd li{margin-bottom:8px;font-size:15.5px;color:var(--ink-2)}
+
+.tbl{border-top:1px solid var(--ink);margin:0 0 16px}
+.tbl .r{display:grid;grid-template-columns:1fr;gap:1px 14px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.tbl .k{font-family:var(--mono);font-size:13.5px;font-weight:600}
+.tbl .v{font-size:15px;color:var(--ink-2)}
+@media (min-width:560px){.tbl .r{grid-template-columns:minmax(150px,34%) 1fr}}
+.m{font-family:var(--mono);font-size:.9em;background:color-mix(in srgb,var(--ink) 9%,transparent);padding:1px 5px;border-radius:2px}
+
+.warn{border-left:3px solid var(--live);background:var(--card);padding:12px 14px;margin:0 0 15px}
+.warn b{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--live);display:block;margin-bottom:3px}
+.warn p{margin:0 0 8px;font-size:15px}
+.warn p:last-child{margin-bottom:0}
+.warn.big{border-left-width:5px}
+
+.top{display:block;margin:26px 0 0;text-align:center;font-family:var(--mono);font-size:12px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:14px}
+footer{margin-top:34px;border-top:1.5px solid var(--ink);padding-top:14px;
+  font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.75}
+
+@media print{
+  body{background:#fff;color:#000;font-size:11pt}
+  .jump,.panel-bar,.top,.fs{display:none}
+  .lcd{background:#fff;color:#000;box-shadow:none;border:1px solid #999;background-image:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero" id="top">
+  <p class="brand">KNOVA · REXON · Taller de Madera · MAD-001</p>
+  <h1>Sierra<br>caladora</h1>
+  <p class="tagline">Cortes curvos, calados interiores y detalle fino</p>
+  <dl class="strip"><div><dt>Modelo</dt><dd>KN SS-162</dd></div><div><dt>Garganta</dt><dd>16" · 406 mm</dd></div><div><dt>Motor</dt><dd>1/10 HP · 120 V</dd></div><div><dt>Mesa</dt><dd>Inclinable 0–45°</dd></div></dl>
+</header>
+
+<div class="warn big" style="margin-top:18px">
+  <b>Lee esto primero</b>
+  <p>Es la máquina más noble del taller, pero sigue cortando dedos. Lo que la hace segura es simple: <b>dientes hacia abajo</b>, guarda a ras de la pieza y manos a los lados de la línea.</p>
+  <p>Sin guantes, con goggles, y sin forzar el avance.</p>
+</div>
+
+<nav class="jump" aria-label="Secciones">
+  <ul><li><a href="#partes">Las partes</a></li><li><a href="#antes">Antes de cortar</a></li><li><a href="#uso">Cómo se corta</a></li><li><a href="#seguridad">Seguridad</a></li><li><a href="#limpieza">Limpieza</a></li><li><a href="#ficha">Ficha técnica</a></li></ul>
+</nav>
+
+<section id="partes">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Las partes</h2></div>
+  <p class="lede">La vista de cerca enseña lo único que no se puede equivocar: hacia dónde ven los dientes.</p>
+  <div class="panel-box">
+    <div id="panelHost">
+    <svg class="panel" id="svgPanel" viewBox="0 0 800 452" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema de la sierra caladora vista de frente y de la segueta de cerca">
+      <defs><style>
+        .t{font-family:Helvetica,Arial,sans-serif;fill:#16283F}
+        .tc{font-family:Helvetica,Arial,sans-serif;fill:#16283F;text-anchor:middle;pointer-events:none}
+        .lb{font-family:Helvetica,Arial,sans-serif;fill:#6F7787;font-size:11px;text-anchor:middle;pointer-events:none}
+        .lbl{font-family:Helvetica,Arial,sans-serif;fill:#6F7787;font-size:11px;pointer-events:none}
+        .dim{font-family:"IBM Plex Mono",monospace;fill:#B03A22;font-size:10.5px;text-anchor:middle;pointer-events:none}
+        .num{font-family:"IBM Plex Mono",monospace;fill:#FFFFFF;font-size:11px;font-weight:600;text-anchor:middle;pointer-events:none}
+        .peligro{fill:#B03A22;opacity:.13}
+        .cap:not([fill]){fill:#EFEDE6} .cap:not([stroke]){stroke:#B5B0A3} .cap{stroke-width:1}
+        .met:not([fill]){fill:#D8D4CA} .met:not([stroke]){stroke:#9A948A} .met{stroke-width:1}
+        .cue:not([fill]){fill:#B03A22} .cue:not([stroke]){stroke:#8A2D1B} .cue{stroke-width:1}
+      </style></defs>
+
+      <rect x="0" y="0" width="800" height="452" fill="#F2F0E9"/>
+      <text class="t" x="40" y="32" font-size="15" font-weight="700">Sierra caladora · partes y la segueta</text>
+      <text class="t" x="40" y="50" font-size="11" fill="#6F7787">Esquema, no está a escala</text>
+      <line x1="400" y1="64" x2="400" y2="424" stroke="#CFC9BA" stroke-dasharray="5 5"/>
+      <text class="tc" x="212" y="80" font-size="12" font-weight="700" letter-spacing="1">VISTA DE FRENTE</text>
+      <text class="tc" x="600" y="80" font-size="12" font-weight="700" letter-spacing="1">LA SEGUETA, DE CERCA</text>
+
+      <!-- ================= VISTA DE FRENTE ================= -->
+      <g transform="translate(0,-26)">
+      <rect class="met" x="132" y="352" width="180" height="22" rx="3"/>
+      <rect class="met" x="246" y="306" width="80" height="48" rx="10" fill="#D8D4CA"/>
+      <text class="lb" x="286" y="334" font-size="9.5">motor</text>
+      <rect class="met" x="278" y="214" width="34" height="94" fill="#DFDAD0"/>
+      <rect class="met" x="130" y="186" width="182" height="30" rx="8" fill="#E0DBD0"/>
+
+      <!-- 06 mesa -->
+      <g class="ctl" data-id="mesa" role="button" tabindex="0" aria-label="Mesa inclinable">
+        <rect class="ring" x="114" y="284" width="196" height="28" rx="3"/>
+        <rect class="cap" x="120" y="290" width="184" height="16" rx="3" fill="#EFEDE6" stroke="#A9A295"/>
+        <line x1="330" y1="298" x2="314" y2="298" stroke="#B03A22" stroke-width="1.4"/><circle cx="330" cy="298" r="11" fill="#B03A22"/><text class="num" x="330" y="302">6</text>
+        <rect class="hit" x="114" y="284" width="196" height="28"/>
+      </g>
+
+      <!-- 07 escala de inclinacion -->
+      <g class="ctl" data-id="escala" role="button" tabindex="0" aria-label="Escala de inclinación">
+        <path class="ring" d="M116,310 A44,44 0 0 0 160,354" fill="none"/>
+        <path d="M122,310 A38,38 0 0 0 160,348" fill="none" stroke="#8A8479" stroke-width="2"/>
+        <g stroke="#8A8479" stroke-width="1.6">
+          <line x1="122" y1="316" x2="130" y2="316"/><line x1="128" y1="334" x2="135" y2="330"/>
+          <line x1="142" y1="346" x2="145" y2="339"/>
+        </g>
+        <text class="lb" x="108" y="320" font-size="9">45</text>
+        <text class="lb" x="160" y="362" font-size="9">0</text>
+        <line x1="100" y1="352" x2="126" y2="344" stroke="#B03A22" stroke-width="1.4"/><circle cx="100" cy="352" r="11" fill="#B03A22"/><text class="num" x="100" y="356">7</text>
+        <path class="hit" d="M116,310 A44,44 0 0 0 160,354 Z"/>
+      </g>
+
+      <!-- 05 segueta -->
+      <g class="ctl" data-id="segueta" role="button" tabindex="0" aria-label="Segueta">
+        <rect class="ring" x="170" y="214" width="16" height="78" rx="2"/>
+        <rect x="176" y="216" width="4" height="76" fill="#4A4F55"/>
+        <line x1="150" y1="252" x2="168" y2="252" stroke="#B03A22" stroke-width="1.4"/><circle cx="150" cy="252" r="11" fill="#B03A22"/><text class="num" x="150" y="256">5</text>
+        <rect class="hit" x="168" y="214" width="20" height="78"/>
+      </g>
+
+      <!-- 02 guarda -->
+      <g class="ctl" data-id="guarda" role="button" tabindex="0" aria-label="Guarda de la segueta">
+        <rect class="ring" x="160" y="232" width="36" height="52" rx="4"/>
+        <rect x="166" y="238" width="24" height="42" rx="3" fill="#CBD9E0" stroke="#8A9AA3" opacity=".75"/>
+        <line x1="216" y1="246" x2="194" y2="250" stroke="#B03A22" stroke-width="1.4"/><circle cx="216" cy="246" r="11" fill="#B03A22"/><text class="num" x="216" y="250">2</text>
+        <rect class="hit" x="160" y="232" width="36" height="52"/>
+      </g>
+
+      <!-- 03 sopladora -->
+      <g class="ctl" data-id="sopladora" role="button" tabindex="0" aria-label="Sopladora de viruta">
+        <path class="ring" d="M224,216 C232,244 216,258 196,262" fill="none"/>
+        <path d="M224,216 C232,244 216,258 196,262" fill="none" stroke="#6F6A60" stroke-width="7" stroke-linecap="round"/>
+        <line x1="258" y1="226" x2="232" y2="236" stroke="#B03A22" stroke-width="1.4"/><circle cx="258" cy="226" r="11" fill="#B03A22"/><text class="num" x="258" y="230">3</text>
+        <path class="hit" d="M224,216 C232,244 216,258 196,262" stroke-width="18" fill="none"/>
+      </g>
+
+      <!-- 04 tensor -->
+      <g class="ctl" data-id="tensor" role="button" tabindex="0" aria-label="Tensor de la segueta">
+        <circle class="ring" cx="296" cy="172" r="20"/>
+        <line x1="296" y1="186" x2="296" y2="176" stroke="#8A8479" stroke-width="4"/>
+        <circle class="met" cx="296" cy="168" r="11" fill="#C9C3B6" stroke="#8A8479"/>
+        <line x1="330" y1="150" x2="308" y2="162" stroke="#B03A22" stroke-width="1.4"/><circle cx="330" cy="150" r="11" fill="#B03A22"/><text class="num" x="330" y="154">4</text>
+        <circle class="hit" cx="296" cy="172" r="22"/>
+      </g>
+
+      <!-- 01 interruptor -->
+      <g class="ctl" data-id="interruptor" role="button" tabindex="0" aria-label="Interruptor con llave extraíble">
+        <rect class="ring" x="320" y="314" width="40" height="34" rx="3"/>
+        <rect class="cap" x="326" y="320" width="28" height="22" rx="2" fill="#F2F0E9" stroke="#A9A295"/>
+        <rect x="331" y="325" width="18" height="12" rx="2" fill="#C8102E" stroke="#8A0C20"/>
+        <line x1="340" y1="320" x2="340" y2="310" stroke="#8A8479" stroke-width="2"/>
+        <line x1="376" y1="300" x2="356" y2="314" stroke="#B03A22" stroke-width="1.4"/><circle cx="376" cy="300" r="11" fill="#B03A22"/><text class="num" x="376" y="304">1</text>
+        <rect class="hit" x="320" y="314" width="40" height="34"/>
+      </g>
+      </g>
+
+      <text class="tc" x="212" y="430" font-size="10.5" fill="#6F7787">La mesa se inclina hasta 45°. Trábala antes de cortar.</text>
+
+      <!-- ================= LA SEGUETA, DE CERCA ================= -->
+      <rect class="cap" x="462" y="330" width="282" height="16" rx="3" fill="#EFEDE6" stroke="#A9A295"/>
+      <text class="lb" x="500" y="362" font-size="10">mesa</text>
+      <rect x="486" y="300" width="188" height="30" fill="#D8B07A" stroke="#A8824F"/>
+      <text class="lb" x="534" y="320" font-size="9.5" fill="#6B5636">la pieza</text>
+
+      <rect x="620" y="186" width="40" height="54" rx="4" fill="#CBD9E0" stroke="#8A9AA3" opacity=".7"/>
+      <text class="lb" x="696" y="200" font-size="9.5">guarda</text>
+      <line x1="662" y1="196" x2="684" y2="196" stroke="#8A9AA3" stroke-width="1.4"/>
+
+      <!-- 08 dientes hacia abajo -->
+      <g class="ctl" data-id="dientes" role="button" tabindex="0" aria-label="Dientes hacia abajo">
+        <rect class="ring" x="618" y="196" width="26" height="144" rx="3"/>
+        <rect x="632" y="192" width="6" height="150" fill="#4A4F55"/>
+        <polygon points="632,204 632,217 622,217" fill="#4A4F55"/><polygon points="632,219 632,232 622,232" fill="#4A4F55"/><polygon points="632,234 632,247 622,247" fill="#4A4F55"/><polygon points="632,249 632,262 622,262" fill="#4A4F55"/><polygon points="632,264 632,277 622,277" fill="#4A4F55"/><polygon points="632,279 632,292 622,292" fill="#4A4F55"/><polygon points="632,294 632,307 622,307" fill="#4A4F55"/><polygon points="632,309 632,322 622,322" fill="#4A4F55"/><polygon points="632,324 632,337 622,337" fill="#4A4F55"/>
+        <line x1="700" y1="262" x2="650" y2="262" stroke="#B03A22" stroke-width="1.4"/><circle cx="700" cy="262" r="11" fill="#B03A22"/><text class="num" x="700" y="266">8</text>
+        <rect class="hit" x="618" y="196" width="26" height="150"/>
+      </g>
+
+      <line x1="700" y1="290" x2="700" y2="326" stroke="#B03A22" stroke-width="3"/>
+      <polygon points="700,338 693,320 707,320" fill="#B03A22"/>
+      <text class="lb" x="738" y="312" font-size="9.5" fill="#B03A22">cortan</text>
+      <text class="lb" x="740" y="324" font-size="9.5" fill="#B03A22">al bajar</text>
+
+      <!-- 09 las manos -->
+      <g class="ctl" data-id="manos" role="button" tabindex="0" aria-label="Dónde van las manos">
+        <rect class="peligro" x="594" y="296" width="72" height="38" rx="4"/>
+        <rect class="ring" x="594" y="296" width="72" height="38" rx="4"/>
+        <line x1="548" y1="272" x2="596" y2="300" stroke="#B03A22" stroke-width="1.4"/><circle cx="548" cy="272" r="11" fill="#B03A22"/><text class="num" x="548" y="276">9</text>
+        <rect class="hit" x="594" y="296" width="72" height="38"/>
+      </g>
+
+      <text class="tc" x="600" y="402" font-size="12" font-weight="700" fill="#B03A22" letter-spacing=".5">LOS DIENTES, SIEMPRE HACIA ABAJO</text>
+      <text class="tc" x="600" y="420" font-size="11" fill="#6F7787">Montada al revés, la segueta levanta la pieza y la golpetea contra la mesa.</text>
+      <text class="tc" x="600" y="440" font-size="10.5" fill="#6F7787">Las manos a los lados de la línea de corte, nunca delante ni detrás de la segueta.</text>
+
+    </svg>
+    </div>
+    <div class="panel-bar">
+      <p>Toca cualquier parte del esquema</p>
+      <button class="zoom-btn" id="zoom" type="button">Ver en grande</button>
+    </div>
+  </div>
+  <div class="ctl-list">
+    <p class="grp">Controles</p>
+    <details class="row" id="c-interruptor" data-short="Lleva una llave extraíble. Al terminar se retira para que nadie la encienda por accidente."><summary><span class="badge">01</span><span class="nm">Interruptor con llave</span><span class="chev">+</span></summary><div class="lcd"><p>Enciende y apaga el motor. Trae una <b>llave extraíble</b> (dice <span class="m">remove to lock</span>): al sacarla, el interruptor queda bloqueado.</p>
+      <p>Retírala al terminar y para cualquier cambio de segueta. Es lo que impide que alguien arranque la máquina mientras tú tienes los dedos dentro.</p></div></details>
+    <details class="row" id="c-guarda" data-short="Se baja hasta casi tocar la pieza. Además de cubrir, sujeta la madera para que no brinque."><summary><span class="badge">02</span><span class="nm">Guarda de la segueta</span><span class="chev">+</span></summary><div class="lcd"><p>La pieza transparente que baja sobre la segueta. Hace <b>dos cosas</b>: te cubre los dedos y mantiene la madera pegada a la mesa.</p>
+      <p>Ajústala para que quede <b>a ras de la pieza</b>, apenas sin tocarla. Si la dejas alta, la madera brinca con cada golpe de la segueta, el corte sale torcido y la segueta se rompe.</p>
+      <div class="tip"><b>Cada pieza</b>Cada vez que cambies de grosor de madera, reajusta la guarda. No es un ajuste de una sola vez.</div></div></details>
+    <details class="row" id="c-sopladora" data-short="El tubito flexible que sopla aire sobre el corte. Apúntalo a la línea para poder verla."><summary><span class="badge">03</span><span class="nm">Sopladora de viruta</span><span class="chev">+</span></summary><div class="lcd"><p>El tubo flexible que sopla aire justo sobre el corte, para que el aserrín no te tape la línea.</p>
+      <p>Apúntalo a la línea de trazo <b>antes</b> de empezar. En esta máquina es más útil de lo que parece: los cortes son curvos y si no ves la raya, te sales.</p>
+      <div class="tip"><b>No sustituye a los goggles</b>El aire avienta la viruta justo hacia donde estás viendo.</div></div></details>
+    <details class="row" id="c-tensor" data-short="Tensa la hoja. Floja se desvía y rompe; demasiado tensa también se revienta."><summary><span class="badge">04</span><span class="nm">Tensor de la segueta</span><span class="chev">+</span></summary><div class="lcd"><p>Tensa la segueta entre el brazo superior y el inferior.</p>
+      <p>Una segueta <b>floja</b> se desvía en la curva, el corte sale inclinado y acaba rompiéndose. <b>Demasiado tensa</b> también se revienta.</p>
+      <div class="tip"><b>Cómo saber</b>Con la máquina apagada, pellizca la segueta de lado: debe moverse apenas un poco y sonar como una nota. Si se dobla fácil, falta tensión.</div></div></details>
+    <p class="grp">La hoja</p>
+    <details class="row" id="c-segueta" data-short="Se cambia con la máquina apagada y la llave fuera. Hoja fina para curvas cerradas, gruesa para cortes rectos."><summary><span class="badge">05</span><span class="nm">Segueta</span><span class="chev">+</span></summary><div class="lcd"><p>Es la hoja que corta. Las hay con perno y sin perno; esta máquina acepta varios tipos según el trabajo.</p>
+      <p><b>Hoja fina</b> para curvas cerradas y calados de detalle. <b>Hoja gruesa</b> para cortes largos y madera más gruesa.</p>
+      <div class="tip"><b>Para cambiarla</b>Apaga, retira la llave del interruptor y espera a que todo se detenga. La segueta rota deja puntas filosas: sácala con cuidado.</div></div></details>
+    <details class="row" id="c-mesa" data-short="Se inclina hasta 45° para cortes en bisel. Trábala siempre antes de encender."><summary><span class="badge">06</span><span class="nm">Mesa inclinable</span><span class="chev">+</span></summary><div class="lcd"><p>Apoya la pieza y se inclina para hacer cortes en bisel.</p>
+      <p>Mantenla <b>limpia</b>: una mesa con viruta pegada impide que la madera asiente plana, y una pieza que no asienta se mece con cada golpe de la segueta.</p>
+      <div class="tip"><b>Siempre</b>Después de inclinarla, trábala y comprueba empujándola con la mano. Una mesa que se mueve a medio corte arruina la pieza.</div></div></details>
+    <details class="row" id="c-escala" data-short="Marca el ángulo de la mesa, de 0 a 45°. Verifícalo con escuadra antes de la pieza buena."><summary><span class="badge">07</span><span class="nm">Escala de inclinación</span><span class="chev">+</span></summary><div class="lcd"><p>Indica cuánto está inclinada la mesa, de <b>0 a 45°</b>.</p>
+      <p>Es una referencia, no una medición exacta: se desajusta con el uso. Para 90° reales, apoya una escuadra entre la mesa y la segueta en vez de confiar en el cero de la escala.</p>
+      <div class="tip"><b>Antes de la pieza buena</b>Corta un retazo y mídelo. Siempre.</div></div></details>
+    <p class="grp">Lo que no se negocia</p>
+    <details class="row" id="c-dientes" data-short="La segueta se monta SIEMPRE con los dientes hacia abajo. Al revés levanta la pieza y la golpetea."><summary><span class="badge">08</span><span class="nm">Dientes hacia abajo</span><span class="chev">+</span></summary><div class="lcd"><p>La segueta se monta <b>siempre con los dientes hacia abajo</b>. Así corta en el golpe descendente y empuja la madera contra la mesa.</p>
+      <p>Montada al revés corta hacia arriba: <b>levanta la pieza</b> en cada golpe, la hace brincar contra la guarda y la puede arrancar de tus manos.</p>
+      <div class="tip"><b>Cómo verificar</b>Pasa el dedo <b>con la máquina apagada</b> de abajo hacia arriba por el filo. Si se siente liso, está bien; si se engancha, está al revés.</div></div></details>
+    <details class="row" id="c-manos" data-short="A los lados de la línea de corte, nunca delante ni detrás de la segueta. Avanza despacio."><summary><span class="badge">09</span><span class="nm">Dónde van las manos</span><span class="chev">+</span></summary><div class="lcd"><p>Las manos van <b>a los lados</b> de la línea de corte, guiando la pieza. Nunca delante de la segueta, ni detrás empujando en línea con ella.</p>
+      <p>Avanza <b>despacio</b> y deja que la segueta corte sola. Si fuerzas el avance para que vaya más rápido, la hoja se dobla, se calienta y se rompe, y los pedazos saltan.</p>
+      <div class="tip"><b>Piezas chicas</b>Para calados pequeños, pega la pieza a una tabla de sacrificio más grande y guía esa. Nunca acerques los dedos a la hoja.</div></div></details>
+  </div>
+  <a class="top" href="#top">↑ Volver arriba</a>
+</section>
+
+<section id="antes">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Antes de cortar</h2></div>
+  <p class="lede">Siete revisiones.</p>
+
+  <ol class="steps">
+    <li><b>Goggles puestos</b><span>La viruta sale hacia arriba y hacia tu cara. Sin guantes.</span></li>
+    <li><b>Segueta con los dientes hacia abajo</b><span>Verifícalo con el dedo, con la máquina apagada.</span></li>
+    <li><b>Tensión correcta</b><span>Pellizca la hoja de lado: debe moverse apenas.</span></li>
+    <li><b>Guarda a ras de la pieza</b><span>Bajada hasta casi tocar la madera.</span></li>
+    <li><b>Mesa trabada</b><span>En el ángulo que vayas a usar, verificado con escuadra si es 90°.</span></li>
+    <li><b>Sopladora apuntando a la línea</b><span>Para que veas el trazo.</span></li>
+    <li><b>Mesa limpia</b><span>Sin recortes ni viruta acumulada.</span></li>
+  </ol>
+
+  <a class="top" href="#top">↑ Volver arriba</a>
+</section>
+
+<section id="uso">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Cómo se corta</h2></div>
+  <p class="lede">Un corte, de principio a fin.</p>
+
+  <ol class="steps">
+    <li><b>Traza la línea</b><span>Con lápiz, marcada y visible. En esta máquina se corta siguiendo la raya a ojo.</span></li>
+    <li><b>Enciende y espera</b><span>Deja que la segueta tome ritmo antes de acercar la pieza.</span></li>
+    <li><b>Apoya plana y acerca despacio</b><span>Las dos manos a los lados de la línea, los dedos lejos de la hoja.</span></li>
+    <li><b>Avanza al ritmo de la segueta</b><span>Sin empujar. Si la hoja se dobla o huele a quemado, vas muy rápido.</span></li>
+    <li><b>Gira la pieza, no la hoja</b><span>Las curvas se hacen girando la madera. Para curvas muy cerradas, usa hoja más fina.</span></li>
+    <li><b>Para calado interior</b><span>Barrena primero un agujero dentro del área a quitar, desmonta la segueta, pásala por el agujero y vuelve a montarla y tensarla.</span></li>
+    <li><b>Apaga y retira la llave</b><span>Espera a que la segueta se detenga antes de retirar la pieza.</span></li>
+  </ol>
+
+  <a class="top" href="#top">↑ Volver arriba</a>
+</section>
+
+<section id="seguridad">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Seguridad</h2></div>
+  <p class="lede">Qué puede salir mal y cómo se evita.</p>
+
+  <div class="warn big"><b>Lo que más pasa aquí</b>
+    <p>Dedos contra la segueta por acercar las manos a la línea de corte, y segueta rota que salta. Ninguna de las dos es grave si traes goggles y mantienes los dedos a los lados.</p></div>
+  <div class="warn"><b>Guantes: no</b>
+    <p>Aunque la caladora parezca inofensiva, un guante enganchado jala la mano hacia la hoja. Manos desnudas y lejos.</p></div>
+  <div class="warn"><b>Si la segueta se rompe</b>
+    <p>Apaga, retira la llave y espera. Los pedazos quedan con puntas filosas dentro de la máquina: sácalos con pinzas, no con los dedos.</p></div>
+  <div class="tbl">
+    <div class="r"><div class="k">Obligatorio</div><div class="v">Goggles · guarda ajustada · dientes hacia abajo</div></div>
+    <div class="r"><div class="k">Prohibido</div><div class="v">Guantes · forzar el avance · cortar sin que la pieza apoye plana</div></div>
+    <div class="r"><div class="k">Piezas chicas</div><div class="v">Pegadas a una tabla de sacrificio más grande</div></div>
+    <div class="r"><div class="k">Al terminar</div><div class="v">Retirar la llave del interruptor</div></div>
+  </div>
+
+  <a class="top" href="#top">↑ Volver arriba</a>
+</section>
+
+<section id="limpieza">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Limpieza y cuidado</h2></div>
+  <p class="lede">Al terminar, siempre.</p>
+
+  <div class="bd">
+    <ul>
+      <li><b>Mesa y compartimento.</b> Aspira la viruta de la mesa y del compartimento de seguetas de la base.</li>
+      <li><b>Nada de aire comprimido hacia el motor.</b> Mete el polvo fino a los rodamientos.</li>
+      <li><b>Tensión.</b> Afloja la tensión de la segueta si la máquina va a quedar sin usarse varios días: la hoja se fatiga menos.</li>
+      <li><b>Seguetas.</b> Guárdalas en su compartimento, no sueltas en la mesa. Las rotas se tiran, no se reutilizan.</li>
+      <li><b>Al terminar.</b> Mesa a 0°, trabada, limpia, y la llave del interruptor entregada.</li>
+    </ul>
+  </div>
+
+  <a class="top" href="#top">↑ Volver arriba</a>
+</section>
+
+<section id="ficha">
+  <div class="sec-head"><span class="sec-num">06</span><h2>Ficha técnica</h2></div>
+  <p class="lede">Datos tomados de la placa de la máquina.</p>
+
+  <div class="tbl">
+    <div class="r"><div class="k">Marca y modelo</div><div class="v">KNOVA / REXON KN SS-162 · sierra caladora</div></div>
+    <div class="r"><div class="k">Garganta</div><div class="v">16&quot; (406.4 mm)</div></div>
+    <div class="r"><div class="k">Motor</div><div class="v">1/10 HP · 120 V · 60 Hz</div></div>
+    <div class="r"><div class="k">Mesa</div><div class="v">Inclinable de 0 a 45°</div></div>
+    <div class="r"><div class="k">Incluye</div><div class="v">Guarda superior transparente · sopladora flexible de viruta · compartimento para seguetas · interruptor con llave extraíble</div></div>
+    <div class="r"><div class="k">No. de serie</div><div class="v">KL0421</div></div>
+    <div class="r"><div class="k">N° de inventario UVM</div><div class="v">02215483 · MEX01-0014-M1810009 (dos etiquetas, confirmar la vigente)</div></div>
+    <div class="r"><div class="k">Escenario</div><div class="v">Taller de Madera · CedeTec · UVM Toluca</div></div>
+    <div class="r"><div class="k">Código permanente</div><div class="v">MAD-001</div></div>
+  </div>
+
+  <a class="top" href="#top">↑ Volver arriba</a>
+</section>
+
+<footer>
+<p>Guía de operación del Taller de Madera, CedeTec · UVM Campus Toluca.<br>
+  Las instrucciones del fabricante y el encargado del taller mandan sobre esta guía.<br>
+  MAD-001 · Versión 1.0 · Diciembre de 2026.</p>
+</footer>
+
+</div>
+
+<div class="fs" id="fs" hidden>
+  <div class="fs-rot" id="fsRot">
+    <button class="fs-close" id="fsClose" type="button">Cerrar ✕</button>
+    <span class="fs-tip" id="fsTip">Toca cualquier elemento</span>
+    <div class="pop" id="pop" hidden></div>
+  </div>
+</div>
+
+<script>
+
+(function(){
+  var svg = document.getElementById('svgPanel');
+  var host= document.getElementById('panelHost');
+  var fs  = document.getElementById('fs');
+  var rot = document.getElementById('fsRot');
+  var pop = document.getElementById('pop');
+  var tip = document.getElementById('fsTip');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.row'));
+  var ctls = Array.prototype.slice.call(document.querySelectorAll('.ctl'));
+  var VB_FULL = {minx:0, miny:0, w:800, h:452};
+  var VB_CROP = {minx:30, miny:62, w:740, h:382};
+  var VB_MINX = VB_FULL.minx, VB_MINY = VB_FULL.miny, VB_W = VB_FULL.w, VB_H = VB_FULL.h;
+  var RATIO = VB_W / VB_H, activeG = null;
+
+  function setCrop(on){
+    var vb = on ? VB_CROP : VB_FULL;
+    VB_MINX = vb.minx; VB_MINY = vb.miny; VB_W = vb.w; VB_H = vb.h;
+    RATIO = VB_W / VB_H;
+    svg.setAttribute('viewBox', vb.minx+' '+vb.miny+' '+vb.w+' '+vb.h);
+  }
+  function viewportSize(){
+    var vv = window.visualViewport;
+    return {w:(vv&&vv.width)||window.innerWidth, h:(vv&&vv.height)||window.innerHeight};
+  }
+  function sizeFS(){
+    if(fs.hidden) return;
+    var v = viewportSize();
+    fs.style.width = v.w+'px'; fs.style.height = v.h+'px';
+    var w = (v.h >= v.w) ? Math.min(v.h, v.w*RATIO) : Math.min(v.w, v.h*RATIO);
+    rot.style.width = w+'px'; rot.style.height = 'auto';
+  }
+
+  var DATA = {};
+  rows.forEach(function(r){
+    var id = r.id.replace(/^c-/,'');
+    DATA[id] = { badge:r.querySelector('.badge').textContent,
+                 title:r.querySelector('.nm').textContent,
+                 short:r.getAttribute('data-short') || r.querySelector('.lcd p').textContent };
+  });
+  function highlight(id){ ctls.forEach(function(g){ g.classList.toggle('on', g.dataset.id===id); }); }
+
+  rows.forEach(function(r){
+    r.addEventListener('toggle', function(){
+      if(r.open) rows.forEach(function(o){ if(o!==r) o.open=false; });
+      var open=null; rows.forEach(function(o){ if(o.open) open=o.id.replace(/^c-/,''); });
+      if(fs.hidden) highlight(open);
+    });
+  });
+
+  function hidePop(){ pop.hidden=true; activeG=null; highlight(null); }
+  function placePop(g){
+    var b = g.getBBox();
+    var sc = svg.getBoundingClientRect().width / VB_W;
+    if(!sc) return;
+    var W = rot.clientWidth, H = rot.clientHeight;
+    var bx=(b.x-VB_MINX)*sc, by=(b.y-VB_MINY)*sc, bw=b.width*sc, bh=b.height*sc;
+    pop.style.fontSize = Math.max(9, Math.min(15, W*0.0185))+'px';
+    pop.style.maxWidth = Math.min(W*0.34, 300)+'px';
+    pop.style.left='0px'; pop.style.top='0px';
+    var pw=pop.offsetWidth, ph=pop.offsetHeight;
+    var gap=Math.max(8, W*0.012), left, top, cls;
+    if(bx+bw+gap+pw <= W-6){ left=bx+bw+gap; cls='pr'; }
+    else if(bx-gap-pw >= 6){ left=bx-gap-pw; cls='pl'; }
+    else { left=Math.min(Math.max(bx+bw/2-pw/2,6), Math.max(6,W-pw-6));
+           cls=(by+bh+gap+ph <= H-6)?'pb':'pt'; }
+    if(cls==='pr'||cls==='pl') top=by+bh/2-ph/2;
+    else if(cls==='pb') top=by+bh+gap; else top=by-gap-ph;
+    top=Math.min(Math.max(top,6), Math.max(6,H-ph-6));
+    pop.className='pop '+cls; pop.style.left=left+'px'; pop.style.top=top+'px';
+    pop.style.setProperty('--cy', Math.min(Math.max(by+bh/2-top,10), Math.max(10,ph-10))+'px');
+  }
+  function showPop(g){
+    var d = DATA[g.dataset.id]; if(!d) return;
+    if(activeG===g){ hidePop(); return; }
+    activeG=g;
+    pop.innerHTML='<h4><span class="num">'+d.badge+'</span>'+d.title+'</h4><p>'+d.short+'</p>';
+    pop.hidden=false; highlight(g.dataset.id); placePop(g);
+    tip.style.visibility='hidden';
+  }
+  ctls.forEach(function(g){
+    function go(e){
+      if(e) e.stopPropagation();
+      if(!fs.hidden){ showPop(g); return; }
+      var r=document.getElementById('c-'+g.dataset.id); if(!r) return;
+      r.open=true; r.scrollIntoView({block:'center', behavior:'smooth'});
+    }
+    g.addEventListener('click', go);
+    g.addEventListener('keydown', function(e){
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(e); }
+    });
+  });
+
+  var zoom=document.getElementById('zoom');
+  function openFS(){
+    rot.insertBefore(svg, rot.firstChild);
+    fs.hidden=false; document.body.classList.add('lock');
+    tip.style.visibility='visible'; highlight(null);
+    setCrop(true); sizeFS();
+    try{
+      var p=document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+      if(p&&p.then) p.then(function(){
+        if(screen.orientation&&screen.orientation.lock){
+          var q=screen.orientation.lock('landscape'); if(q&&q.catch) q.catch(function(){});
+        }
+      }).catch(function(){});
+    }catch(e){}
+  }
+  function closeFS(){
+    hidePop(); host.appendChild(svg); fs.hidden=true;
+    fs.style.width=''; fs.style.height=''; rot.style.width=''; rot.style.height='';
+    setCrop(false); document.body.classList.remove('lock');
+    try{
+      if(screen.orientation&&screen.orientation.unlock) screen.orientation.unlock();
+      if(document.fullscreenElement&&document.exitFullscreen) document.exitFullscreen();
+    }catch(e){}
+  }
+  zoom.addEventListener('click', openFS);
+  document.getElementById('fsClose').addEventListener('click', function(e){ e.stopPropagation(); closeFS(); });
+  fs.addEventListener('click', function(){ if(!pop.hidden) hidePop(); });
+  pop.addEventListener('click', function(e){ e.stopPropagation(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key!=='Escape'||fs.hidden) return;
+    if(!pop.hidden) hidePop(); else closeFS();
+  });
+  function reflow(){ sizeFS(); if(!fs.hidden&&activeG) placePop(activeG); }
+  window.addEventListener('resize', reflow);
+  window.addEventListener('orientationchange', function(){ setTimeout(reflow,250); });
+  if(window.visualViewport) window.visualViewport.addEventListener('resize', reflow);
+  window.addEventListener('beforeprint', function(){
+    if(!fs.hidden) closeFS();
+    document.querySelectorAll('details').forEach(function(d){ d.open=true; });
+  });
+})();
+
+</script>
+</body>
+</html>

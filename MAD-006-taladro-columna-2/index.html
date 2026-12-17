@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Taladro de columna KNOVA KN DP-13F · unidad 2 · Taller de Madera</title>
+<meta name="description" content="Cómo se usa el taladro de columna KNOVA / REXON KN DP-13F (unidad 2) del Taller de Madera del CedeTec: partes, sujeción de la pieza, seguridad y limpieza.">
+<meta name="theme-color" content="#E4E1D6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121A24" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E4E1D6; --card:#F2F0E9; --ink:#16283F; --ink-2:#455670;
+  --rule:#C6C0B0; --muted:#6F7787; --live:#B03A22;
+  --lcd:#C6DDD6; --lcd-deep:#9FBDB4; --lcd-ink:#10231D;
+  --display:"Barlow Condensed",Impact,"Arial Narrow",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121A24; --card:#1B242F; --ink:#E6E9EC; --ink-2:#AFB7C0;
+        --rule:#2E3944; --muted:#8A939E; --live:#E8785A;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);
+  font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;overflow-wrap:break-word}
+body.lock{overflow:hidden}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px calc(56px + env(safe-area-inset-bottom))}
+a{color:var(--ink)}
+
+.hero{padding:22px 0 16px}
+.brand{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:700;text-transform:uppercase;
+   font-size:clamp(46px,13vw,92px);line-height:.85;margin:4px 0 8px}
+.tagline{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.05em;
+   font-size:clamp(17px,4.6vw,23px);line-height:1.15;margin:0 0 16px;color:var(--ink-2)}
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);
+   border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.strip div{background:var(--bg);padding:9px 10px 10px}
+.strip dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+.strip dd{margin:0;font-family:var(--mono);font-size:14px;font-weight:600}
+
+.jump{position:sticky;top:0;z-index:30;margin:0 -16px;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rule)}
+.jump ul{display:flex;overflow-x:auto;list-style:none;margin:0;padding:0 10px;scrollbar-width:none}
+.jump ul::-webkit-scrollbar{display:none}
+.jump a{display:block;white-space:nowrap;padding:13px 11px;text-decoration:none;
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.jump a:active{color:var(--ink)}
+
+section{margin-top:34px;scroll-margin-top:56px}
+.sec-head{display:flex;align-items:baseline;gap:10px;border-bottom:1.5px solid var(--ink);padding-bottom:6px;margin-bottom:14px}
+.sec-num{font-family:var(--mono);font-size:11px;color:var(--live);letter-spacing:.08em}
+h2{font-family:var(--display);font-weight:700;text-transform:uppercase;
+   font-size:clamp(25px,7vw,34px);line-height:1;margin:0}
+.lede{color:var(--ink-2);margin:0 0 16px;font-size:15.5px}
+
+.panel-box{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:8px}
+#panelHost svg.panel{width:100%;height:auto;display:block;touch-action:manipulation}
+.panel-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.panel-bar p{margin:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.zoom-btn{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:999px;
+  padding:11px 18px;min-height:44px;cursor:pointer}
+.zoom-btn:active{opacity:.75}
+
+.ctl{cursor:pointer}
+.ctl .hit{fill:transparent}
+.ring{fill:none;stroke:#B03A22;stroke-width:3;opacity:0}
+.ctl.on .ring{opacity:1}
+.ctl.on .cap{fill:#FFE08A;stroke:#B03A22}
+.ctl:focus-visible{outline:none}
+.ctl:focus-visible .ring{opacity:1;stroke-dasharray:6 4}
+
+.fs{position:fixed;inset:0;z-index:100;background:#0C1219;
+  display:flex;align-items:center;justify-content:center;overscroll-behavior:contain;overflow:hidden}
+.fs[hidden]{display:none}
+.fs-rot{position:relative;line-height:0;width:100vw;flex:0 0 auto}
+@media (orientation:portrait){ .fs-rot{transform:rotate(90deg)} }
+.fs-rot svg.panel{display:block;width:100%;height:auto}
+.fs-close,.fs-tip{position:absolute;z-index:4;font-family:var(--mono);
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;line-height:1}
+.fs-close{top:2%;right:1.6%;background:#16283F;color:#EBE8DE;border:0;
+  border-radius:999px;padding:11px 16px;min-height:42px;cursor:pointer}
+.fs-close:active{opacity:.75}
+.fs-tip{left:1.6%;bottom:3%;color:#8FA0B4;pointer-events:none}
+
+.pop{position:absolute;z-index:3;background:var(--lcd);color:var(--lcd-ink);
+  border:1px solid #6E8880;border-radius:4px;padding:.75em .85em;line-height:1.4;
+  box-shadow:0 8px 26px rgba(0,0,0,.45);text-align:left}
+.pop[hidden]{display:none}
+.pop h4{margin:0 0 .3em;font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:1.3em;line-height:1.05;letter-spacing:.02em}
+.pop p{margin:0;font-size:1em}
+.pop .num{font-family:var(--mono);font-size:.75em;opacity:.65;letter-spacing:.1em;display:block;margin-bottom:.15em}
+.pop::after{content:"";position:absolute;width:.62em;height:.62em;background:var(--lcd);
+  border:1px solid #6E8880;transform:rotate(45deg)}
+.pop.pr::after{left:-.35em;top:calc(var(--cy,50%) - .31em);border-right:0;border-top:0}
+.pop.pl::after{right:-.35em;top:calc(var(--cy,50%) - .31em);border-left:0;border-bottom:0}
+.pop.pb::after{top:-.35em;left:calc(50% - .31em);border-right:0;border-bottom:0}
+.pop.pt::after{bottom:-.35em;left:calc(50% - .31em);border-left:0;border-top:0}
+
+.ctl-list{margin-top:18px}
+.grp{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--live);margin:26px 0 0;padding:0 0 7px;border-bottom:1.5px solid var(--ink);font-weight:600}
+.grp:first-child{margin-top:0}
+.row{border-bottom:1px solid var(--rule)}
+.row>summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;padding:15px 4px;min-height:56px}
+.row>summary::-webkit-details-marker{display:none}
+.row>summary:active{background:var(--card)}
+.badge{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--muted);min-width:26px}
+.nm{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.03em;
+  font-size:20px;line-height:1.05;flex:1}
+.chev{font-family:var(--mono);color:var(--muted);font-size:18px;line-height:1}
+.row[open] .chev,.row[open] .nm{color:var(--live)}
+
+.lcd{background:var(--lcd);color:var(--lcd-ink);border-radius:3px;padding:15px 15px 16px;margin:0 0 15px;
+  box-shadow:inset 0 0 0 3px rgba(0,0,0,.06);
+  background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.04) 0 1px,transparent 1px 3px)}
+.lcd p{margin:0;font-size:15.5px;line-height:1.55}
+.lcd .tip{font-family:var(--mono);font-size:13.5px;line-height:1.5;
+  border-top:1px solid rgba(16,35,29,.3);padding-top:10px;margin-top:11px}
+.lcd .tip b{display:block;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  font-size:10.5px;opacity:.72;margin-bottom:3px}
+
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;border-top:1px solid var(--rule)}
+ol.steps li{counter-increment:s;padding:14px 0 15px 46px;border-bottom:1px solid var(--rule);position:relative}
+ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:16px;
+  font-family:var(--mono);font-size:12px;font-weight:600;color:var(--live)}
+ol.steps b{font-weight:600}
+ol.steps span{display:block;color:var(--ink-2);font-size:15px;margin-top:3px}
+
+.bd{padding:0 0 20px}
+.bd p{margin:0 0 12px;font-size:15.5px;color:var(--ink-2)}
+.bd p b,.bd li b{color:var(--ink);font-weight:600}
+.bd ul{margin:0 0 14px;padding-left:19px}
+.bd li{margin-bottom:8px;font-size:15.5px;color:var(--ink-2)}
+
+.tbl{border-top:1px solid var(--ink);margin:0 0 16px}
+.tbl .r{display:grid;grid-template-columns:1fr;gap:1px 14px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.tbl .k{font-family:var(--mono);font-size:13.5px;font-weight:600}
+.tbl .v{font-size:15px;color:var(--ink-2)}
+@media (min-width:560px){.tbl .r{grid-template-columns:minmax(150px,34%) 1fr}}
+.m{font-family:var(--mono);font-size:.9em;background:color-mix(in srgb,var(--ink) 9%,transparent);padding:1px 5px;border-radius:2px}
+
+.warn{border-left:3px solid var(--live);background:var(--card);padding:12px 14px;margin:0 0 15px}
+.warn b{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--live);display:block;margin-bottom:3px}
+.warn p{margin:0 0 8px;font-size:15px}
+.warn p:last-child{margin-bottom:0}
+.warn.big{border-left-width:5px}
+
+.top{display:block;margin:26px 0 0;text-align:center;font-family:var(--mono);font-size:12px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:14px}
+footer{margin-top:34px;border-top:1.5px solid var(--ink);padding-top:14px;
+  font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.75}
+
+@media print{
+  body{background:#fff;color:#000;font-size:11pt}
+  .jump,.panel-bar,.top,.fs{display:none}
+  .lcd{background:#fff;color:#000;box-shadow:none;border:1px solid #999;background-image:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero" id="top">
+  <p class="brand">KNOVA · REXON · Taller de Madera · MAD-006</p>
+  <h1>Taladro<br>de columna</h1>
+  <p class="tagline">Barrenos a escuadra y repetibles · unidad 2</p>
+  <dl class="strip"><div><dt>Modelo</dt><dd>KN DP-13F</dd></div><div><dt>Giro</dt><dd>13" · 330 mm</dd></div><div><dt>Motor</dt><dd>3/4 HP</dd></div><div><dt>Velocidades</dt><dd>12 · 250–3,100 RPM</dd></div></dl>
+</header>
+
+<div class="warn big" style="margin-top:18px">
+  <b>Lee esto primero</b>
+  <p>En el taller hay <b>dos taladros iguales</b>. Esta guía es la de <b>unidad 2</b>: es el que conserva la mesa redonda de fábrica, sin mesa auxiliar de madera.</p>
+  <p>Dos reglas que no se negocian: la <b>pieza siempre sujeta</b> con prensa o tope, y la <b>llave del broquero fuera</b> antes de encender.</p>
+</div>
+
+<nav class="jump" aria-label="Secciones">
+  <ul><li><a href="#partes">Las partes</a></li><li><a href="#antes">Antes de barrenar</a></li><li><a href="#uso">Cómo se barrena</a></li><li><a href="#seguridad">Seguridad</a></li><li><a href="#limpieza">Limpieza</a></li><li><a href="#ficha">Ficha técnica</a></li></ul>
+</nav>
+
+<section id="partes">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Las partes</h2></div>
+  <p class="lede">La vista de la derecha enseña las dos cosas que evitan el accidente: la prensa y la llave fuera.</p>
+  <div class="panel-box">
+    <div id="panelHost">
+    <svg class="panel" id="svgPanel" viewBox="0 0 800 452" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema del taladro de columna visto de frente y de la pieza sujeta en la mesa">
+      <defs><style>
+        .t{font-family:Helvetica,Arial,sans-serif;fill:#16283F}
+        .tc{font-family:Helvetica,Arial,sans-serif;fill:#16283F;text-anchor:middle;pointer-events:none}
+        .lb{font-family:Helvetica,Arial,sans-serif;fill:#6F7787;font-size:11px;text-anchor:middle;pointer-events:none}
+        .lbl{font-family:Helvetica,Arial,sans-serif;fill:#6F7787;font-size:11px;pointer-events:none}
+        .dim{font-family:"IBM Plex Mono",monospace;fill:#B03A22;font-size:10.5px;text-anchor:middle;pointer-events:none}
+        .num{font-family:"IBM Plex Mono",monospace;fill:#FFFFFF;font-size:11px;font-weight:600;text-anchor:middle;pointer-events:none}
+        .peligro{fill:#B03A22;opacity:.13}
+        .cap:not([fill]){fill:#EFEDE6} .cap:not([stroke]){stroke:#B5B0A3} .cap{stroke-width:1}
+        .met:not([fill]){fill:#D8D4CA} .met:not([stroke]){stroke:#9A948A} .met{stroke-width:1}
+        .cue:not([fill]){fill:#B03A22} .cue:not([stroke]){stroke:#8A2D1B} .cue{stroke-width:1}
+      </style></defs>
+
+      <rect x="0" y="0" width="800" height="452" fill="#F2F0E9"/>
+      <text class="t" x="40" y="32" font-size="15" font-weight="700">Taladro de columna · partes y cómo se sujeta la pieza</text>
+      <text class="t" x="40" y="50" font-size="11" fill="#6F7787">Esquema, no está a escala</text>
+      <line x1="400" y1="64" x2="400" y2="424" stroke="#CFC9BA" stroke-dasharray="5 5"/>
+      <text class="tc" x="212" y="80" font-size="12" font-weight="700" letter-spacing="1">VISTA DE FRENTE</text>
+      <text class="tc" x="600" y="80" font-size="12" font-weight="700" letter-spacing="1">LA PIEZA, SUJETA</text>
+
+      <!-- ================= VISTA DE FRENTE ================= -->
+      <g transform="translate(0,-16)">
+      <line x1="118" y1="420" x2="320" y2="420" stroke="#9A948A" stroke-width="2"/>
+      <rect class="met" x="146" y="396" width="128" height="22" rx="2"/>
+      <rect class="met" x="198" y="214" width="22" height="182" fill="#C9C3B6"/>
+      <rect class="met" x="150" y="166" width="146" height="50" rx="4" fill="#E0DBD0"/>
+
+      <!-- 02 tapa de poleas -->
+      <g class="ctl" data-id="poleas" role="button" tabindex="0" aria-label="Tapa de poleas">
+        <rect class="ring" x="146" y="118" width="154" height="52" rx="9"/>
+        <rect x="152" y="124" width="142" height="44" rx="8" fill="#4A4F55" stroke="#30353A"/>
+        <text class="tc" x="223" y="151" font-size="10" fill="#D9DDE1">12 velocidades</text>
+        <line x1="318" y1="128" x2="300" y2="136" stroke="#B03A22" stroke-width="1.4"/><circle cx="318" cy="128" r="11" fill="#B03A22"/><text class="num" x="318" y="132">2</text>
+        <rect class="hit" x="146" y="118" width="154" height="52"/>
+      </g>
+
+      <!-- 03 palancas de avance -->
+      <g class="ctl" data-id="palancas" role="button" tabindex="0" aria-label="Palancas de avance">
+        <circle class="ring" cx="266" cy="212" r="18"/>
+        <line x1="266" y1="212" x2="312" y2="194" stroke="#9A948A" stroke-width="5"/>
+        <line x1="266" y1="212" x2="312" y2="230" stroke="#9A948A" stroke-width="5"/>
+        <line x1="266" y1="212" x2="266" y2="256" stroke="#9A948A" stroke-width="5"/>
+        <circle class="cue" cx="314" cy="193" r="6"/><circle class="cue" cx="314" cy="231" r="6"/>
+        <circle class="cue" cx="266" cy="258" r="6"/>
+        <circle class="met" cx="266" cy="212" r="10" fill="#BFB9AC"/>
+        <circle cx="344" cy="212" r="11" fill="#B03A22"/><text class="num" x="344" y="216">3</text>
+        <circle class="hit" cx="266" cy="212" r="20"/>
+      </g>
+
+      <!-- 05 escala de profundidad -->
+      <g class="ctl" data-id="profundidad" role="button" tabindex="0" aria-label="Escala de profundidad">
+        <rect class="ring" x="226" y="212" width="18" height="40" rx="2"/>
+        <rect class="cap" x="230" y="216" width="10" height="32" fill="#F6F4EE" stroke="#A9A295"/>
+        <g stroke="#8A8479" stroke-width="1.2">
+          <line x1="230" y1="222" x2="238" y2="222"/><line x1="230" y1="230" x2="238" y2="230"/>
+          <line x1="230" y1="238" x2="238" y2="238"/>
+        </g>
+        <line x1="250" y1="272" x2="238" y2="254" stroke="#B03A22" stroke-width="1.4"/><circle cx="250" cy="272" r="11" fill="#B03A22"/><text class="num" x="250" y="276">5</text>
+        <rect class="hit" x="226" y="212" width="18" height="40"/>
+      </g>
+
+      <!-- 04 broquero -->
+      <g class="ctl" data-id="broquero" role="button" tabindex="0" aria-label="Broquero">
+        <rect class="ring" x="192" y="214" width="34" height="52" rx="3"/>
+        <rect class="met" x="200" y="216" width="18" height="26" fill="#BFB9AC"/>
+        <polygon points="198,242 220,242 215,262 203,262" fill="#AFB5BB" stroke="#8A9199"/>
+        <line x1="209" y1="262" x2="209" y2="296" stroke="#5A626B" stroke-width="3"/>
+        <line x1="166" y1="250" x2="190" y2="250" stroke="#B03A22" stroke-width="1.4"/><circle cx="166" cy="250" r="11" fill="#B03A22"/><text class="num" x="166" y="254">4</text>
+        <rect class="hit" x="192" y="214" width="34" height="52"/>
+      </g>
+
+      <!-- 06 mesa -->
+      <g class="ctl" data-id="mesa" role="button" tabindex="0" aria-label="Mesa de trabajo">
+        <rect class="ring" x="146" y="296" width="130" height="30" rx="3"/>
+        <rect class="cap" x="152" y="302" width="118" height="14" rx="2" fill="#EFEDE6" stroke="#A9A295"/>
+        <rect class="met" x="192" y="316" width="34" height="14" fill="#C9C3B6"/>
+        <line x1="300" y1="308" x2="276" y2="308" stroke="#B03A22" stroke-width="1.4"/><circle cx="300" cy="308" r="11" fill="#B03A22"/><text class="num" x="300" y="312">6</text>
+        <rect class="hit" x="146" y="296" width="130" height="30"/>
+      </g>
+
+      <!-- 07 manivela de la mesa -->
+      <g class="ctl" data-id="manivela" role="button" tabindex="0" aria-label="Manivela de la mesa">
+        <circle class="ring" cx="146" cy="332" r="20"/>
+        <line x1="168" y1="332" x2="158" y2="332" stroke="#9A948A" stroke-width="4"/>
+        <circle class="met" cx="146" cy="332" r="14" fill="none" stroke="#8A8479" stroke-width="4"/>
+        <line x1="146" y1="320" x2="146" y2="344" stroke="#8A8479" stroke-width="2.5"/>
+        <line x1="112" y1="354" x2="134" y2="342" stroke="#B03A22" stroke-width="1.4"/><circle cx="112" cy="354" r="11" fill="#B03A22"/><text class="num" x="112" y="358">7</text>
+        <circle class="hit" cx="146" cy="332" r="20"/>
+      </g>
+
+      <!-- 01 interruptor -->
+      <g class="ctl" data-id="interruptor" role="button" tabindex="0" aria-label="Interruptor">
+        <rect class="ring" x="296" y="160" width="40" height="34" rx="3"/>
+        <rect class="cap" x="302" y="166" width="28" height="22" rx="2" fill="#F2F0E9" stroke="#A9A295"/>
+        <rect x="306" y="171" width="9" height="12" rx="1" fill="#3F8F55"/>
+        <rect x="318" y="171" width="9" height="12" rx="1" fill="#C8102E"/>
+        <line x1="360" y1="170" x2="340" y2="174" stroke="#B03A22" stroke-width="1.4"/><circle cx="360" cy="170" r="11" fill="#B03A22"/><text class="num" x="360" y="174">1</text>
+        <rect class="hit" x="296" y="160" width="40" height="34"/>
+      </g>
+      </g>
+
+      <text class="tc" x="212" y="434" font-size="10.5" fill="#6F7787">La mesa sube, baja y gira sobre la columna.</text>
+
+      <!-- ================= LA PIEZA, SUJETA ================= -->
+      <rect class="met" x="586" y="188" width="22" height="26" fill="#BFB9AC"/>
+      <polygon points="584,214 610,214 605,236 589,236" fill="#AFB5BB" stroke="#8A9199"/>
+      <text class="lb" x="650" y="214" font-size="9.5">broca</text>
+      <line x1="614" y1="210" x2="634" y2="210" stroke="#8A9199" stroke-width="1.4"/>
+
+      <rect class="cap" x="468" y="336" width="276" height="16" rx="2" fill="#EFEDE6" stroke="#A9A295"/>
+      <text class="lb" x="500" y="368" font-size="10">mesa</text>
+      <rect x="512" y="316" width="196" height="20" fill="#C09A62" stroke="#8E7140"/>
+      <text class="lb" x="672" y="330" font-size="9" fill="#5E4A28">tabla de sacrificio</text>
+      <rect x="542" y="288" width="134" height="28" fill="#D8B07A" stroke="#A8824F"/>
+      <text class="lb" x="648" y="306" font-size="9.5" fill="#6B5636">la pieza</text>
+      <line x1="597" y1="236" x2="597" y2="296" stroke="#5A626B" stroke-width="4"/>
+      <polygon points="597,318 589,296 605,296" fill="#B03A22"/>
+
+      <!-- 08 la prensa -->
+      <g class="ctl" data-id="prensa" role="button" tabindex="0" aria-label="La pieza siempre sujeta">
+        <rect class="ring" x="494" y="276" width="62" height="70" rx="4"/>
+        <rect class="met" x="500" y="282" width="14" height="60" fill="#BFB9AC"/>
+        <rect class="met" x="500" y="282" width="52" height="12" fill="#BFB9AC"/>
+        <rect class="met" x="500" y="330" width="52" height="12" fill="#BFB9AC"/>
+        <line x1="546" y1="294" x2="546" y2="286" stroke="#8A8479" stroke-width="4"/>
+        <line x1="470" y1="262" x2="500" y2="282" stroke="#B03A22" stroke-width="1.4"/><circle cx="470" cy="262" r="11" fill="#B03A22"/><text class="num" x="470" y="266">8</text>
+        <rect class="hit" x="494" y="276" width="62" height="70"/>
+      </g>
+
+      <!-- 09 la llave del broquero, fuera -->
+      <g class="ctl" data-id="llave" role="button" tabindex="0" aria-label="La llave del broquero, fuera">
+        <rect class="ring" x="684" y="348" width="76" height="34" rx="4"/>
+        <line x1="698" y1="368" x2="740" y2="368" stroke="#8A8479" stroke-width="6" stroke-linecap="round"/>
+        <circle class="met" cx="696" cy="368" r="9" fill="#C9C3B6"/>
+        <circle cx="746" cy="368" r="7" fill="#8A8479"/>
+        <line x1="668" y1="342" x2="688" y2="356" stroke="#B03A22" stroke-width="1.4"/><circle cx="668" cy="342" r="11" fill="#B03A22"/><text class="num" x="668" y="346">9</text>
+        <rect class="hit" x="684" y="348" width="76" height="34"/>
+      </g>
+
+      <text class="tc" x="596" y="412" font-size="12" font-weight="700" fill="#B03A22" letter-spacing=".5">PIEZA SUJETA · LLAVE FUERA</text>
+      <text class="tc" x="596" y="434" font-size="10.5" fill="#6F7787">Si la pieza no está sujeta, la broca la agarra y la hace girar como látigo.</text>
+
+    </svg>
+    </div>
+    <div class="panel-bar">
+      <p>Toca cualquier parte del esquema</p>
+      <button class="zoom-btn" id="zoom" type="button">Ver en grande</button>
+    </div>
+  </div>
+  <div class="ctl-list">
+    <p class="grp">Controles</p>
+    <details class="row" id="c-interruptor" data-short="Verde arranca, rojo para. Antes de tocarlo: pieza sujeta y llave del broquero fuera."><summary><span class="badge">01</span><span class="nm">Interruptor</span><span class="chev">+</span></summary><div class="lcd"><p>Verde arranca, rojo para.</p>
+      <p>Dos cosas antes de oprimirlo, siempre, en este orden: <b>la pieza sujeta</b> y <b>la llave del broquero fuera</b> y guardada.</p></div></details>
+    <details class="row" id="c-poleas" data-short="Debajo están las bandas. La velocidad se cambia moviéndolas de polea, con la máquina desconectada."><summary><span class="badge">02</span><span class="nm">Tapa de poleas · 12 velocidades</span><span class="chev">+</span></summary><div class="lcd"><p>Debajo de la tapa están las poleas y las bandas que dan las <b>12 velocidades, de 250 a 3,100 RPM</b>.</p>
+      <p>El cambio se hace moviendo la banda de polea, con la máquina <b>desconectada del contacto</b>. Dentro de la tapa suele venir la tabla que dice qué combinación da cada velocidad.</p>
+      <div class="tip"><b>Qué velocidad usar</b>Broca gruesa o material duro: velocidad baja. Broca delgada en madera: velocidad alta. Si sale humo o la broca se pone azul, vas muy rápido.</div></div></details>
+    <details class="row" id="c-palancas" data-short="Bajan el husillo. Presión constante y pareja: ni tan suave que talle, ni tan fuerte que trabe."><summary><span class="badge">03</span><span class="nm">Palancas de avance</span><span class="chev">+</span></summary><div class="lcd"><p>Las tres palancas bajan el husillo con la broca. Se jalan con una mano mientras la otra queda lejos de la pieza.</p>
+      <p>Aplica <b>presión constante y pareja</b>. Si empujas poco, la broca talla y calienta; si empujas mucho, se traba y la pieza gira.</p>
+      <div class="tip"><b>Barrenos profundos</b>Saca la broca cada tanto para desalojar la viruta. Si no, se empaca, se atora y revienta la broca.</div></div></details>
+    <details class="row" id="c-broquero" data-short="Sujeta la broca. Capacidad 5/8&quot; (16 mm). Aprieta en los tres puntos, no en uno solo."><summary><span class="badge">04</span><span class="nm">Broquero</span><span class="chev">+</span></summary><div class="lcd"><p>Sujeta la broca. Capacidad de <span class="m">5/8&quot;</span> (16 mm).</p>
+      <p>Mete la broca derecha y hasta el fondo de las mordazas, y aprieta con la llave en <b>los tres agujeros</b>, no en uno solo. Apretado desde un solo punto, el broquero queda descentrado y la broca bambolea.</p>
+      <div class="tip"><b>Y luego</b>Saca la llave. Siempre. Es el paso que la gente olvida y el que más proyectiles produce.</div></div></details>
+    <details class="row" id="c-profundidad" data-short="Limita hasta dónde baja la broca. Para barrenos ciegos o para repetir el mismo barreno muchas veces."><summary><span class="badge">05</span><span class="nm">Tope de profundidad</span><span class="chev">+</span></summary><div class="lcd"><p>Limita hasta dónde puede bajar el husillo, que tiene una carrera de <span class="m">82.6 mm</span>.</p>
+      <p>Sirve para <b>barrenos ciegos</b> (que no atraviesan) y para repetir el mismo barreno muchas veces a la misma profundidad.</p>
+      <div class="tip"><b>Ajústalo así</b>Baja la broca hasta la profundidad que quieres, con la máquina apagada, y traba el tope ahí.</div></div></details>
+    <details class="row" id="c-mesa" data-short="274 × 274 mm. Sube, baja y gira sobre la columna. Siempre con tabla de sacrificio encima."><summary><span class="badge">06</span><span class="nm">Mesa de trabajo</span><span class="chev">+</span></summary><div class="lcd"><p>Mesa de <span class="m">274 × 274 mm</span>. Se puede subir, bajar y girar alrededor de la columna, y en algunos trabajos se inclina.</p>
+      <p>Usa <b>siempre una tabla de sacrificio</b> encima: evita que barrenes la mesa y, más importante, evita que la pieza se astille por abajo cuando la broca sale.</p></div></details>
+    <details class="row" id="c-manivela" data-short="Sube y baja la mesa. Acércala a la broca para que la pieza quede lo mejor apoyada posible."><summary><span class="badge">07</span><span class="nm">Manivela de la mesa</span><span class="chev">+</span></summary><div class="lcd"><p>Sube y baja la mesa sobre la columna de <span class="m">73 mm</span> de diámetro.</p>
+      <p>Súbela de modo que la broca apenas tenga que bajar: entre menos recorrido libre, menos vibración y más preciso el barreno.</p>
+      <div class="tip"><b>Trábala</b>Después de ajustar la altura, aprieta la abrazadera de la mesa. Una mesa que se vence a media operación arruina el barreno.</div></div></details>
+    <p class="grp">Lo que no se negocia</p>
+    <details class="row" id="c-prensa" data-short="Con prensa o contra un tope. Si la sujetas con la mano, la broca la convierte en látigo."><summary><span class="badge">08</span><span class="nm">La pieza, siempre sujeta</span><span class="chev">+</span></summary><div class="lcd"><p>La pieza va <b>sujeta con prensa</b> o apoyada contra un tope fijo atornillado a la mesa. Nunca sostenida sólo con la mano.</p>
+      <p>Cuando la broca está por salir del otro lado, muerde y <b>agarra la pieza</b>. Si la pieza está suelta, gira con la broca y se convierte en un látigo que golpea todo lo que esté cerca, empezando por la mano que la sostenía.</p>
+      <div class="tip"><b>Piezas chicas y redondas</b>Las más peligrosas. Una pieza cilíndrica rueda y se trepa a la broca. Usa bloque en V o prensa, nunca los dedos.</div></div></details>
+    <details class="row" id="c-llave" data-short="Sacarla antes de encender. Olvidada en el broquero, sale disparada a la altura de la cara."><summary><span class="badge">09</span><span class="nm">La llave del broquero, fuera</span><span class="chev">+</span></summary><div class="lcd"><p>La llave que aprieta el broquero <b>se saca antes de encender</b>, sin excepción.</p>
+      <p>Si se queda puesta, al arrancar sale disparada a la velocidad del husillo y a la altura de la cara. Es el accidente más conocido de esta máquina y el más fácil de evitar.</p>
+      <div class="tip"><b>Hazlo costumbre</b>Nunca sueltes la llave mientras está en el broquero. Apretaste, sacaste, guardaste: una sola secuencia, sin pausas.</div></div></details>
+  </div>
+  <a class="top" href="#top">↑ Volver arriba</a>
+</section>
+
+<section id="antes">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Antes de barrenar</h2></div>
+  <p class="lede">Siete revisiones.</p>
+
+  <ol class="steps">
+    <li><b>Ponte goggles</b><span>La viruta de metal y de madera sale hacia arriba. Sin guantes, pelo recogido, mangas ajustadas.</span></li>
+    <li><b>Monta la broca derecha y al fondo</b><span>Aprieta en los tres agujeros del broquero.</span></li>
+    <li><b>Saca la llave y guárdala</b><span>Sin pausas entre apretar y guardar.</span></li>
+    <li><b>Elige la velocidad</b><span>Broca gruesa o material duro, velocidad baja.</span></li>
+    <li><b>Pon tabla de sacrificio</b><span>Entre la pieza y la mesa.</span></li>
+    <li><b>Sujeta la pieza</b><span>Prensa o tope. Esto no es opcional.</span></li>
+    <li><b>Ajusta la altura de la mesa y trábala</b><span>Que la broca tenga el menor recorrido libre posible.</span></li>
+  </ol>
+
+  <a class="top" href="#top">↑ Volver arriba</a>
+</section>
+
+<section id="uso">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Cómo se barrena</h2></div>
+  <p class="lede">Un barreno, de principio a fin.</p>
+
+  <ol class="steps">
+    <li><b>Marca el centro</b><span>Con punzón, para que la broca no se pasee al empezar.</span></li>
+    <li><b>Baja la broca a verificar</b><span>Con la máquina apagada, baja hasta tocar la marca y comprueba que coincide.</span></li>
+    <li><b>Enciende con el verde</b><span>Mano lejos de la pieza, la otra en las palancas.</span></li>
+    <li><b>Baja con presión constante</b><span>Sin forzar. La viruta debe salir en espiral continua: así sabes que la presión es la correcta.</span></li>
+    <li><b>En barrenos profundos, sube y baja</b><span>Saca la broca cada centímetro para desalojar viruta.</span></li>
+    <li><b>Afloja al final del barreno</b><span>Cuando la broca está por atravesar, suelta presión. Ahí es donde la pieza se engancha.</span></li>
+    <li><b>Sube la broca y apaga</b><span>Espera a que se detenga antes de aflojar la prensa.</span></li>
+  </ol>
+  <div class="warn"><b>Si la pieza se engancha y gira</b><p>Suelta las palancas y oprime el rojo. No trates de detener la pieza con la mano.</p></div>
+
+  <a class="top" href="#top">↑ Volver arriba</a>
+</section>
+
+<section id="seguridad">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Seguridad</h2></div>
+  <p class="lede">Qué puede salir mal y cómo se evita.</p>
+
+  <div class="warn big"><b>La pieza suelta</b>
+    <p>Es el accidente número uno de esta máquina. La broca agarra la pieza al salir, la hace girar con ella y la convierte en un látigo. Prensa o tope, siempre, aunque el barreno sea chiquito.</p></div>
+  <div class="warn big"><b>La llave del broquero</b>
+    <p>Olvidada en el broquero, sale disparada al arrancar, a la altura de la cara. Apretar y guardar es una sola secuencia.</p></div>
+  <div class="warn"><b>Enredo</b>
+    <p>El husillo girando engancha guantes, mangas, cordones y pelo. Nada suelto cerca de la broca.</p></div>
+  <div class="tbl">
+    <div class="r"><div class="k">Obligatorio</div><div class="v">Goggles · prensa o tope · tabla de sacrificio</div></div>
+    <div class="r"><div class="k">Prohibido</div><div class="v">Guantes · sostener la pieza con la mano · dejar la llave puesta · retirar viruta con los dedos</div></div>
+    <div class="r"><div class="k">Viruta</div><div class="v">Se retira con brocha o gancho, con la máquina detenida. Sale filosa y caliente.</div></div>
+    <div class="r"><div class="k">Al terminar</div><div class="v">Broca retirada o claramente visible, mesa limpia, llave guardada</div></div>
+  </div>
+
+  <a class="top" href="#top">↑ Volver arriba</a>
+</section>
+
+<section id="limpieza">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Limpieza y cuidado</h2></div>
+  <p class="lede">Al terminar, siempre.</p>
+
+  <div class="bd">
+    <ul>
+      <li><b>Viruta.</b> Retírala de la mesa y la base con brocha, nunca con la mano ni con aire comprimido hacia el husillo.</li>
+      <li><b>Columna.</b> Límpiala y pásale una capa ligera de lubricante para que la mesa suba y baje sin forzar.</li>
+      <li><b>Broquero.</b> Revisa que apriete sin patinar. Si la broca se afloja sola, repórtalo.</li>
+      <li><b>Brocas.</b> Guárdalas en su juego, por medida. Una broca desafilada obliga a forzar y es lo que engancha la pieza.</li>
+      <li><b>Al terminar.</b> Baja el husillo, apaga, y deja la llave del broquero en su lugar, no sobre la mesa.</li>
+    </ul>
+  </div>
+
+  <a class="top" href="#top">↑ Volver arriba</a>
+</section>
+
+<section id="ficha">
+  <div class="sec-head"><span class="sec-num">06</span><h2>Ficha técnica</h2></div>
+  <p class="lede">Datos tomados de la placa de la máquina.</p>
+
+  <div class="tbl">
+    <div class="r"><div class="k">Marca y modelo</div><div class="v">KNOVA / REXON KN DP-13F · taladro de columna de piso</div></div>
+    <div class="r"><div class="k">Giro</div><div class="v">13&quot; (330.2 mm)</div></div>
+    <div class="r"><div class="k">Motor</div><div class="v">3/4 HP · 120/240 V · 60 Hz</div></div>
+    <div class="r"><div class="k">Velocidades</div><div class="v">12 · de 250 a 3,100 RPM</div></div>
+    <div class="r"><div class="k">Husillo</div><div class="v">Cono morse MT 2 · JT 3 · carrera 3-1/4&quot; (82.6 mm)</div></div>
+    <div class="r"><div class="k">Capacidad / broquero</div><div class="v">5/8&quot; (16 mm)</div></div>
+    <div class="r"><div class="k">Mesa</div><div class="v">274.2 × 274.2 mm · columna 73 mm · base 481 × 274.6 mm</div></div>
+    <div class="r"><div class="k">Altura total</div><div class="v">63-3/4&quot; (1,619.2 mm)</div></div>
+    <div class="r"><div class="k">Cuál de los dos es</div><div class="v">Es el que conserva la mesa redonda de fábrica, sin mesa auxiliar de madera.</div></div>
+    <div class="r"><div class="k">N° de inventario UVM</div><div class="v">Pendiente de registrar</div></div>
+    <div class="r"><div class="k">Escenario</div><div class="v">Taller de Madera · CedeTec · UVM Toluca</div></div>
+    <div class="r"><div class="k">Código permanente</div><div class="v">MAD-006</div></div>
+  </div>
+
+  <a class="top" href="#top">↑ Volver arriba</a>
+</section>
+
+<footer>
+<p>Guía de operación del Taller de Madera, CedeTec · UVM Campus Toluca.<br>
+  Las instrucciones del fabricante y el encargado del taller mandan sobre esta guía.<br>
+  MAD-006 · Versión 1.0 · Diciembre de 2026.</p>
+</footer>
+
+</div>
+
+<div class="fs" id="fs" hidden>
+  <div class="fs-rot" id="fsRot">
+    <button class="fs-close" id="fsClose" type="button">Cerrar ✕</button>
+    <span class="fs-tip" id="fsTip">Toca cualquier elemento</span>
+    <div class="pop" id="pop" hidden></div>
+  </div>
+</div>
+
+<script>
+
+(function(){
+  var svg = document.getElementById('svgPanel');
+  var host= document.getElementById('panelHost');
+  var fs  = document.getElementById('fs');
+  var rot = document.getElementById('fsRot');
+  var pop = document.getElementById('pop');
+  var tip = document.getElementById('fsTip');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.row'));
+  var ctls = Array.prototype.slice.call(document.querySelectorAll('.ctl'));
+  var VB_FULL = {minx:0, miny:0, w:800, h:452};
+  var VB_CROP = {minx:30, miny:62, w:740, h:382};
+  var VB_MINX = VB_FULL.minx, VB_MINY = VB_FULL.miny, VB_W = VB_FULL.w, VB_H = VB_FULL.h;
+  var RATIO = VB_W / VB_H, activeG = null;
+
+  function setCrop(on){
+    var vb = on ? VB_CROP : VB_FULL;
+    VB_MINX = vb.minx; VB_MINY = vb.miny; VB_W = vb.w; VB_H = vb.h;
+    RATIO = VB_W / VB_H;
+    svg.setAttribute('viewBox', vb.minx+' '+vb.miny+' '+vb.w+' '+vb.h);
+  }
+  function viewportSize(){
+    var vv = window.visualViewport;
+    return {w:(vv&&vv.width)||window.innerWidth, h:(vv&&vv.height)||window.innerHeight};
+  }
+  function sizeFS(){
+    if(fs.hidden) return;
+    var v = viewportSize();
+    fs.style.width = v.w+'px'; fs.style.height = v.h+'px';
+    var w = (v.h >= v.w) ? Math.min(v.h, v.w*RATIO) : Math.min(v.w, v.h*RATIO);
+    rot.style.width = w+'px'; rot.style.height = 'auto';
+  }
+
+  var DATA = {};
+  rows.forEach(function(r){
+    var id = r.id.replace(/^c-/,'');
+    DATA[id] = { badge:r.querySelector('.badge').textContent,
+                 title:r.querySelector('.nm').textContent,
+                 short:r.getAttribute('data-short') || r.querySelector('.lcd p').textContent };
+  });
+  function highlight(id){ ctls.forEach(function(g){ g.classList.toggle('on', g.dataset.id===id); }); }
+
+  rows.forEach(function(r){
+    r.addEventListener('toggle', function(){
+      if(r.open) rows.forEach(function(o){ if(o!==r) o.open=false; });
+      var open=null; rows.forEach(function(o){ if(o.open) open=o.id.replace(/^c-/,''); });
+      if(fs.hidden) highlight(open);
+    });
+  });
+
+  function hidePop(){ pop.hidden=true; activeG=null; highlight(null); }
+  function placePop(g){
+    var b = g.getBBox();
+    var sc = svg.getBoundingClientRect().width / VB_W;
+    if(!sc) return;
+    var W = rot.clientWidth, H = rot.clientHeight;
+    var bx=(b.x-VB_MINX)*sc, by=(b.y-VB_MINY)*sc, bw=b.width*sc, bh=b.height*sc;
+    pop.style.fontSize = Math.max(9, Math.min(15, W*0.0185))+'px';
+    pop.style.maxWidth = Math.min(W*0.34, 300)+'px';
+    pop.style.left='0px'; pop.style.top='0px';
+    var pw=pop.offsetWidth, ph=pop.offsetHeight;
+    var gap=Math.max(8, W*0.012), left, top, cls;
+    if(bx+bw+gap+pw <= W-6){ left=bx+bw+gap; cls='pr'; }
+    else if(bx-gap-pw >= 6){ left=bx-gap-pw; cls='pl'; }
+    else { left=Math.min(Math.max(bx+bw/2-pw/2,6), Math.max(6,W-pw-6));
+           cls=(by+bh+gap+ph <= H-6)?'pb':'pt'; }
+    if(cls==='pr'||cls==='pl') top=by+bh/2-ph/2;
+    else if(cls==='pb') top=by+bh+gap; else top=by-gap-ph;
+    top=Math.min(Math.max(top,6), Math.max(6,H-ph-6));
+    pop.className='pop '+cls; pop.style.left=left+'px'; pop.style.top=top+'px';
+    pop.style.setProperty('--cy', Math.min(Math.max(by+bh/2-top,10), Math.max(10,ph-10))+'px');
+  }
+  function showPop(g){
+    var d = DATA[g.dataset.id]; if(!d) return;
+    if(activeG===g){ hidePop(); return; }
+    activeG=g;
+    pop.innerHTML='<h4><span class="num">'+d.badge+'</span>'+d.title+'</h4><p>'+d.short+'</p>';
+    pop.hidden=false; highlight(g.dataset.id); placePop(g);
+    tip.style.visibility='hidden';
+  }
+  ctls.forEach(function(g){
+    function go(e){
+      if(e) e.stopPropagation();
+      if(!fs.hidden){ showPop(g); return; }
+      var r=document.getElementById('c-'+g.dataset.id); if(!r) return;
+      r.open=true; r.scrollIntoView({block:'center', behavior:'smooth'});
+    }
+    g.addEventListener('click', go);
+    g.addEventListener('keydown', function(e){
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(e); }
+    });
+  });
+
+  var zoom=document.getElementById('zoom');
+  function openFS(){
+    rot.insertBefore(svg, rot.firstChild);
+    fs.hidden=false; document.body.classList.add('lock');
+    tip.style.visibility='visible'; highlight(null);
+    setCrop(true); sizeFS();
+    try{
+      var p=document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+      if(p&&p.then) p.then(function(){
+        if(screen.orientation&&screen.orientation.lock){
+          var q=screen.orientation.lock('landscape'); if(q&&q.catch) q.catch(function(){});
+        }
+      }).catch(function(){});
+    }catch(e){}
+  }
+  function closeFS(){
+    hidePop(); host.appendChild(svg); fs.hidden=true;
+    fs.style.width=''; fs.style.height=''; rot.style.width=''; rot.style.height='';
+    setCrop(false); document.body.classList.remove('lock');
+    try{
+      if(screen.orientation&&screen.orientation.unlock) screen.orientation.unlock();
+      if(document.fullscreenElement&&document.exitFullscreen) document.exitFullscreen();
+    }catch(e){}
+  }
+  zoom.addEventListener('click', openFS);
+  document.getElementById('fsClose').addEventListener('click', function(e){ e.stopPropagation(); closeFS(); });
+  fs.addEventListener('click', function(){ if(!pop.hidden) hidePop(); });
+  pop.addEventListener('click', function(e){ e.stopPropagation(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key!=='Escape'||fs.hidden) return;
+    if(!pop.hidden) hidePop(); else closeFS();
+  });
+  function reflow(){ sizeFS(); if(!fs.hidden&&activeG) placePop(activeG); }
+  window.addEventListener('resize', reflow);
+  window.addEventListener('orientationchange', function(){ setTimeout(reflow,250); });
+  if(window.visualViewport) window.visualViewport.addEventListener('resize', reflow);
+  window.addEventListener('beforeprint', function(){
+    if(!fs.hidden) closeFS();
+    document.querySelectorAll('details').forEach(function(d){ d.open=true; });
+  });
+})();
+
+</script>
+</body>
+</html>
